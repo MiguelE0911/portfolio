@@ -27,6 +27,17 @@ npm run dev
 
 La primera vez, instala el navegador de pruebas con `npx playwright install chromium`.
 
+## Ramas
+
+| Rama      | Uso                                 | Despliegue   |
+| --------- | ----------------------------------- | ------------ |
+| `main`    | Versión publicada. Solo por PR      | Producción   |
+| `develop` | Trabajo diario                      | Ninguno      |
+| `feat/*`  | Cambios grandes, con PR a `develop` | Ninguno      |
+| `preview` | Copia de otra rama para probarla    | Vista previa |
+
+Para probar `develop` en un celular: `git push --force origin develop:preview`.
+
 ## Despliegue
 
 El sitio es estático. Define `SITE_URL` con el dominio público; en Vercel se detecta automáticamente.

@@ -2,6 +2,7 @@ version: 2
 updates:
   - package-ecosystem: npm
     directory: /
+    target-branch: develop
     schedule: { interval: weekly }
     groups:
       dependencias:
@@ -10,6 +11,10 @@ updates:
       # Astro, su integración de Svelte y typescript-eslint aún no admiten TypeScript 7.
       - dependency-name: typescript
         update-types: ['version-update:semver-major']
+      # Los tipos deben seguir a la versión de Node que se usa (24).
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
+    target-branch: develop
     schedule: { interval: weekly }
