@@ -1,0 +1,42 @@
+---
+import { site } from '@/config/site';
+import { homePath, otherLocale, sectionPath, type Locale } from '@/i18n/routes';
+import { ui } from '@/i18n/ui';
+import Settings from './islands/Settings.svelte';
+
+interface Props {
+  locale: Locale;
+  alternate: string;
+}
+const { locale, alternate } = Astro.props;
+const t = ui[locale];
+const other = otherLocale(locale);
+const sections = ['projects', 'about', 'contact'] as const;
+---
+
+<header class="shell flex flex-wrap items-center gap-x-6 py-4">
+  <a href={homePath(locale)} class="tap mr-auto font-display text-lg font-bold">
+    {site.name}
+  </a>
+  <nav aria-label={t.nav.label} class="order-last w-full sm:order-none sm:w-auto">
+    <ul class="-mx-2 flex gap-1 sm:mx-0">
+      {sections.map((section) => (
+        <li>
+          <a
+            href={sectionPath(locale, section)}
+            class="tap px-2 text-muted hover:text-text sm:px-3"
+          >
+            {t.nav[section]}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+  <div class="flex items-center gap-1">
+    <a href={alternate} hreflang={other} lang={other} class="tap font-semibold">
+      {other.toUpperCase()}
+      <span class="sr-only">, {t.switchLocale}</span>
+    </a>
+    <Settings client:idle {locale} labels={t.settings} />
+  </div>
+</header>

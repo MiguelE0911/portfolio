@@ -1,0 +1,32 @@
+---
+/**
+ * Contenedor de toda pieza visual. El contenido del slot es la versión estática:
+ * se ve sin JavaScript, con movimiento reducido o si la pieza no puede cargarse.
+ */
+import type { HTMLAttributes } from 'astro/types';
+import type { VisualName } from '@/lib/visuals/registry';
+
+interface Props extends HTMLAttributes<'div'> {
+  visual: VisualName;
+  /** Descripción para lectores de pantalla. Omítela si es puramente decorativa. */
+  label?: string;
+}
+const { visual, label, class: className, ...rest } = Astro.props;
+---
+
+<visual-stage
+  data-visual={visual}
+  data-state="static"
+  class={className}
+  {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': 'true' })}
+  {...rest}
+>
+  <div data-stage-fallback class="absolute inset-0" aria-hidden="true">
+    <slot />
+  </div>
+  <div data-stage-host class="absolute inset-0 touch-pan-y"></div>
+</visual-stage>
+
+<script>
+  import '@/lib/visuals/stage-element';
+</script>

@@ -1,0 +1,54 @@
+---
+import { projectPath, type Locale } from '@/i18n/routes';
+import { slugOf, type Project } from '@/lib/projects';
+import Cover from './Cover.astro';
+
+interface Props {
+  project: Project;
+  locale: Locale;
+}
+const { project, locale } = Astro.props;
+const slug = slugOf(project);
+const { title, summary, cover, languages } = project.data;
+---
+
+<li data-project data-languages={languages.join('|')} class="group relative flex gap-4 sm:block">
+  <div class="sleeve relative w-28 shrink-0 self-start sm:w-auto">
+    <span class="disc" aria-hidden="true"></span>
+    <div class="relative">
+      <Cover motif={cover} slug={slug} />
+    </div>
+  </div>
+  <div class="min-w-0 sm:mt-4">
+    <h3 class="text-xl font-bold">
+      <a
+        href={projectPath(locale, slug)}
+        data-disc={slug}
+        class="group-hover:text-accent after:absolute after:inset-0"
+      >
+        {title}
+      </a>
+    </h3>
+    <p class="mt-1.5 text-base leading-normal text-muted">{summary}</p>
+    <p class="mt-1.5 text-sm font-semibold">{languages.join(', ')}</p>
+  </div>
+</li>
+
+<style>
+  /* El vinilo asoma de la funda al señalar o enfocar la tarjeta. */
+  .disc {
+    position: absolute;
+    inset: 4%;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle, var(--accent) 0 17%, transparent 17.5%),
+      repeating-radial-gradient(circle, #17141a 0 3px, #2c2731 3px 4px);
+    transition: transform 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @media (hover: hover) and (min-width: 40rem) {
+    li:hover .disc,
+    li:focus-within .disc {
+      transform: translateY(-20%) rotate(50deg);
+    }
+  }
+</style>

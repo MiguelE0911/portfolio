@@ -1,13 +1,32 @@
-# Portafolio MiguelDev
+# Portafolio de Miguel Aparicio
 
-Este es mi portafolio web personal, desarrollado para documentar mis proyectos, habilidades y crecimiento como estudiante de Licenciatura en Desarrollo y Gestión de Software.
+Portafolio bilingüe de desarrollo de software. Cada proyecto se presenta como un disco: portada generativa, cara A (qué resuelve), cara B (cómo está hecho) y un tocadiscos que sigue girando mientras navegas.
 
-## Tecnologías utilizadas
-* HTML5
-* CSS3
-* JavaScript
+## Tecnologías
 
-## Estructura del proyecto
-* `index.html`: Estructura semántica del sitio.
-* `styles.css`: Estilos, diseño responsivo y layout.
-* `script.js`: Funcionalidad interactiva.
+Astro, Svelte, Tailwind CSS, TypeScript y Threlte (Three.js). Pruebas con Vitest, Playwright y axe.
+
+## Puesta en marcha
+
+Requiere Node.js 22.23.4 o superior.
+
+```bash
+npm install
+npm run dev
+```
+
+## Comprobaciones
+
+| Comando            | Qué hace                                              |
+| ------------------ | ----------------------------------------------------- |
+| `npm run check`    | Lint, formato, tipos y pruebas unitarias, en paralelo |
+| `npm run build`    | Compila el sitio en `dist/`                           |
+| `npm run test:e2e` | Pruebas en móvil y escritorio (requiere un build)     |
+| `npm run budget`   | Límite de JavaScript por página (requiere un build)   |
+| `npm run shots`    | Capturas para revisión visual (requiere un build)     |
+
+La primera vez, instala el navegador de pruebas con `npx playwright install chromium`.
+
+## Despliegue
+
+El sitio es estático. Define `SITE_URL` con el dominio público; en Vercel se detecta automáticamente.

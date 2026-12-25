@@ -1,0 +1,23 @@
+---
+import Stage from './Stage.astro';
+
+const { label } = Astro.props as { label: string };
+---
+
+<Stage
+  visual="vinyl-3d"
+  label={label}
+  class="aspect-[4/3] w-full cursor-grab active:cursor-grabbing"
+>
+  <svg viewBox="0 0 400 300" class="size-full">
+    <ellipse cx="200" cy="154" rx="172" ry="122" fill="#0d0b0f"></ellipse>
+    <ellipse cx="200" cy="148" rx="172" ry="122" fill="#17141a"></ellipse>
+    <g fill="none" stroke="#4a4350" stroke-width="1.2">
+      {[152, 134, 116, 98, 80].map((r) => (
+        <ellipse cx="200" cy="148" rx={r} ry={r * 0.71} />
+      ))}
+    </g>
+    <ellipse cx="200" cy="148" rx="56" ry="40" fill="var(--accent)"></ellipse>
+    <ellipse cx="200" cy="148" rx="5" ry="3.5" fill="#17141a"></ellipse>
+  </svg>
+</Stage>

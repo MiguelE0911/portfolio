@@ -1,0 +1,84 @@
+---
+import { site } from '@/config/site';
+import { homePath, otherLocale, SECTIONS, type Locale } from '@/i18n/routes';
+import { ui } from '@/i18n/ui';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getProjects } from '@/lib/projects';
+import AsciiRecord from './AsciiRecord.astro';
+import ProjectFilter from './islands/ProjectFilter.svelte';
+import ProjectCard from './ProjectCard.astro';
+
+const { locale } = Astro.props as { locale: Locale };
+const t = ui[locale];
+const projects = await getProjects(locale);
+const languages = [...new Set(projects.flatMap((p) => p.data.languages))];
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${site.name} | ${t.home.title}`}
+  description={t.home.description}
+  alternate={homePath(otherLocale(locale))}
+>
+  <section class="shell grid items-center gap-8 pt-6 pb-20 lg:grid-cols-[1.1fr_1fr] lg:pt-10">
+    <div>
+      <h1 class="text-[clamp(3rem,13vw,6.5rem)] leading-[0.9] font-extrabold tracking-[-0.025em]">
+        {site.name}
+      </h1>
+      <p class="mt-6 max-w-[42ch] text-xl leading-normal">{t.home.lead}</p>
+      <a href={`#${SECTIONS.projects}`} class="button-primary mt-8">
+        {t.home.cta}
+      </a>
+    </div>
+    <div class="mx-auto w-full max-w-md lg:max-w-none">
+      <AsciiRecord label={t.home.visual} />
+    </div>
+  </section>
+
+  <section id={SECTIONS.projects} class="bg-raised py-16 sm:py-20">
+    <div class="shell">
+      <h2 class="text-4xl font-extrabold sm:text-5xl">{t.projects.heading}</h2>
+      <p class="mt-3 max-w-[55ch] text-muted">{t.projects.intro}</p>
+      <ProjectFilter client:idle {languages} total={projects.length} labels={t.projects} />
+      <ul class="mt-10 grid gap-8 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-14 lg:grid-cols-3">
+        {projects.map((project) => (
+          <ProjectCard project={project} locale={locale} />
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id={SECTIONS.about} class="shell grid gap-8 py-20 lg:grid-cols-[1fr_1.6fr]">
+    <h2 class="text-4xl font-extrabold sm:text-5xl">{t.about.heading}</h2>
+    <div class="max-w-[62ch] space-y-5">
+      {t.about.body.map((paragraph) => (
+        <p>{paragraph}</p>
+      ))}
+      <p class="font-semibold">{t.about.milestone}</p>
+    </div>
+  </section>
+
+  <section id={SECTIONS.contact} class="shell pb-20">
+    <div class="rounded-lg bg-sleeve px-6 py-12 text-white sm:px-12">
+      <h2 class="text-4xl font-extrabold sm:text-5xl">{t.contact.heading}</h2>
+      <p class="mt-3 max-w-[50ch]">{t.contact.body}</p>
+      <ul class="mt-6 flex flex-wrap gap-x-8 gap-y-1 text-lg font-semibold">
+        <li>
+          <a class="tap underline underline-offset-4" href={`mailto:${site.email}`}>
+            {site.email}
+          </a>
+        </li>
+        <li>
+          <a class="tap underline underline-offset-4" href={site.linkedin}>
+            LinkedIn
+          </a>
+        </li>
+        <li>
+          <a class="tap underline underline-offset-4" href={site.github}>
+            GitHub
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

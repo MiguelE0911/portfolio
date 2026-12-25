@@ -1,0 +1,89 @@
+---
+import { render } from 'astro:content';
+import { site } from '@/config/site';
+import { otherLocale, projectPath, sectionPath, type Locale } from '@/i18n/routes';
+import { ui } from '@/i18n/ui';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { slugOf, type Project } from '@/lib/projects';
+import Cover from './Cover.astro';
+import PlayDisc from './islands/PlayDisc.svelte';
+import VinylStage from './VinylStage.astro';
+
+interface Props {
+  locale: Locale;
+  project: Project;
+}
+const { locale, project } = Astro.props;
+const t = ui[locale];
+const slug = slugOf(project);
+const { title, summary, cover, year, role, stack, languages, tracks, repo, demo } = project.data;
+const { Content } = await render(project);
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${title} | ${site.name}`}
+  description={summary}
+  alternate={projectPath(otherLocale(locale), slug)}
+>
+  <article class="shell pt-4 pb-20">
+    <a href={sectionPath(locale, 'projects')} class="tap text-muted hover:text-text">
+      ← {t.project.back}
+    </a>
+
+    <div class="mt-4 grid items-end gap-8 md:grid-cols-[minmax(0,20rem)_1fr] md:gap-12">
+      <div class="max-w-64 md:max-w-none">
+        <Cover motif={cover} slug={slug} />
+      </div>
+      <div>
+        <h1 class="text-[clamp(2.5rem,9vw,5rem)] font-extrabold tracking-[-0.025em]">{title}</h1>
+        <p class="mt-4 max-w-[48ch] text-xl leading-normal">{summary}</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <PlayDisc client:idle {slug} labels={t.player} />
+          {demo && (
+            <a class="button-outline" href={demo}>
+              {t.project.demo}
+            </a>
+          )}
+          {repo && (
+            <a class="button-outline" href={repo}>
+              {t.project.repo}
+            </a>
+          )}
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-16 grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
+      <div class="liner-notes">
+        <Content />
+      </div>
+      <div>
+        <h2 class="text-2xl font-bold">{t.project.tracks}</h2>
+        <ol class="mt-4">
+          {tracks.map((track, i) => (
+            <li class="flex gap-4 border-t border-line py-3 leading-snug">
+              <span class="w-5 shrink-0 text-muted tabular-nums">{i + 1}</span>
+              {track}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+
+    <div class="mt-16 grid items-center gap-10 rounded-lg bg-raised p-6 sm:p-10 md:grid-cols-2">
+      <div>
+        <h2 class="text-2xl font-bold">{t.project.credits}</h2>
+        <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-3">
+          <dt class="text-muted">{t.project.year}</dt>
+          <dd>{year}</dd>
+          {role && <dt class="text-muted">{t.project.role}</dt>}
+          {role && <dd>{role}</dd>}
+          <dt class="text-muted">{t.project.stack}</dt>
+          <dd>{[...new Set([...languages, ...stack])].join(', ')}</dd>
+        </dl>
+      </div>
+      <VinylStage label={t.project.visual} />
+    </div>
+  </article>
+</BaseLayout>

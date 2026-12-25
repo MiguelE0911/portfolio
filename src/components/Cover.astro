@@ -1,0 +1,18 @@
+---
+import { COVER_SIZE, coverMarkup, type CoverMotif } from '@/lib/cover';
+
+interface Props {
+  motif: CoverMotif;
+  slug: string;
+}
+const { motif, slug } = Astro.props;
+---
+
+<svg
+  viewBox={`0 0 ${COVER_SIZE} ${COVER_SIZE}`}
+  class="block aspect-square w-full rounded-sm bg-sleeve text-sleeve-ink"
+  fill="currentColor"
+  aria-hidden="true"
+  transition:name={`cover-${slug}`}
+  set:html={coverMarkup(motif, slug)}
+/>
