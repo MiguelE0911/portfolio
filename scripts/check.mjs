@@ -1,7 +1,14 @@
 // Ejecuta en paralelo las comprobaciones que no dependen entre sí.
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 
 const tasks = ['lint', 'format:check', 'types:astro', 'types:svelte', 'test:unit'];
+
+// En un clon limpio faltan los tipos de `astro:content`, que svelte-check necesita.
+const sync = spawnSync('npx astro sync', { shell: true, encoding: 'utf8' });
+if (sync.status !== 0) {
+  console.log(`FALLA astro sync\n${sync.stdout}${sync.stderr}`);
+  process.exit(1);
+}
 
 const results = await Promise.all(
   tasks.map(
