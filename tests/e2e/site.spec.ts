@@ -91,6 +91,25 @@ test('el color y el tema se conservan al navegar y al recargar', async ({ page }
   await expectTheme();
 });
 
+test('los enlaces externos abren otra pestaña y conservan el portafolio', async ({
+  page,
+  context,
+}) => {
+  // No se visita el sitio real: la prueba no debe depender de la red.
+  await context.route(/^https:/, (route) => route.fulfill({ body: 'externo' }));
+  for (const path of ['/', '/en/', '/proyectos/duinovisor/', '/en/projects/duinovisor/']) {
+    await ready(page, path);
+    const external = page.locator('a[href^="http"]');
+    expect(await external.count()).toBeGreaterThan(0);
+    for (const link of await external.all()) await expect(link).toHaveAttribute('target', '_blank');
+  }
+  await ready(page, '/proyectos/kobra/');
+  const popup = page.waitForEvent('popup');
+  await page.getByRole('link', { name: 'Ver el código' }).click();
+  expect((await popup).url()).toBe('https://github.com/MiguelE0911/kobra');
+  await expect(page).toHaveURL('/proyectos/kobra/');
+});
+
 test('sin JavaScript se lee todo y no aparecen controles inertes', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
   const page = await context.newPage();

@@ -6,6 +6,7 @@ import { ui } from '@/i18n/ui';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { slugOf, type Project } from '@/lib/projects';
 import Cover from './Cover.astro';
+import ExternalLink from './ExternalLink.astro';
 import PlayDisc from './islands/PlayDisc.svelte';
 import VinylStage from './VinylStage.astro';
 
@@ -41,14 +42,14 @@ const { Content } = await render(project);
         <div class="mt-6 flex flex-wrap gap-3">
           <PlayDisc client:idle {slug} labels={t.player} />
           {demo && (
-            <a class="button-outline" href={demo}>
+            <ExternalLink {locale} class="button-outline" href={demo}>
               {t.project.demo}
-            </a>
+            </ExternalLink>
           )}
           {repo && (
-            <a class="button-outline" href={repo}>
+            <ExternalLink {locale} class="button-outline" href={repo}>
               {t.project.repo}
-            </a>
+            </ExternalLink>
           )}
         </div>
       </div>

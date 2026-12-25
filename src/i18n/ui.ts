@@ -2,6 +2,7 @@ const es = {
   nav: { label: 'Principal', projects: 'Proyectos', about: 'Sobre mí', contact: 'Contacto' },
   skip: 'Saltar al contenido',
   switchLocale: 'Read in English',
+  newTab: ' (abre en otra pestaña)',
   home: {
     title: 'Desarrollador de software',
     description:
@@ -76,6 +77,7 @@ const en: Dictionary = {
   nav: { label: 'Main', projects: 'Projects', about: 'About', contact: 'Contact' },
   skip: 'Skip to content',
   switchLocale: 'Leer en español',
+  newTab: ' (opens in a new tab)',
   home: {
     title: 'Software developer',
     description:
