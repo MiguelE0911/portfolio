@@ -1,0 +1,87 @@
+---
+import '@/styles/global.css';
+import { Font } from 'astro:assets';
+import { ClientRouter } from 'astro:transitions';
+import Header from '@/components/Header.astro';
+import Turntable from '@/components/islands/Turntable.svelte';
+import { site } from '@/config/site';
+import { themeCss } from '@/config/themes';
+import { DEFAULT_LOCALE, otherLocale, type Locale } from '@/i18n/routes';
+import { ui } from '@/i18n/ui';
+import { bootScript } from '@/lib/preferences';
+import { getProjects, slugOf } from '@/lib/projects';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  /** Ruta de esta misma página en el otro idioma. */
+  alternate: string;
+  noindex?: boolean;
+}
+const { locale, title, description, alternate, noindex = false } = Astro.props;
+const t = ui[locale];
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const alternateUrl = new URL(alternate, Astro.site);
+const discs = (await getProjects(locale)).map((p) => ({ slug: slugOf(p), title: p.data.title }));
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <>
+        <link rel="canonical" href={canonical} />
+        <link rel="alternate" hreflang={locale} href={canonical} />
+        <link rel="alternate" hreflang={otherLocale(locale)} href={alternateUrl} />
+        <link
+          rel="alternate"
+          hreflang="x-default"
+          href={locale === DEFAULT_LOCALE ? canonical : alternateUrl}
+        />
+        <link rel="sitemap" href="/sitemap-index.xml" />
+      </>
+    )}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={locale === 'es' ? 'es_PA' : 'en_US'} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style is:inline set:html={themeCss()}></style>
+    <script is:inline set:html={bootScript}></script>
+    <noscript>
+      <style is:inline>
+        .js-only {
+          display: none !important;
+        }
+      </style>
+    </noscript>
+    <Font cssVariable="--font-bricolage" preload={[{ subset: 'latin' }]} />
+    <Font cssVariable="--font-instrument" preload={[{ subset: 'latin' }]} />
+    <ClientRouter />
+  </head>
+  <body class="font-sans">
+    <a
+      href="#contenido"
+      class="button-primary sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50"
+    >
+      {t.skip}
+    </a>
+    <Header locale={locale} alternate={alternate} />
+    <main id="contenido">
+      <slot />
+    </main>
+    <footer class="shell border-t border-line py-8 text-sm text-muted">
+      © {new Date().getFullYear()} {site.name}
+    </footer>
+    <Turntable client:idle transition:persist="turntable" {locale} {discs} labels={t.player} />
+  </body>
+</html>

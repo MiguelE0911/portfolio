@@ -1,0 +1,31 @@
+---
+import { homePath } from '@/i18n/routes';
+import { ui } from '@/i18n/ui';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const { es, en } = ui;
+---
+
+<BaseLayout
+  locale="es"
+  title={es.notFound.title}
+  description={es.notFound.body}
+  alternate={homePath('en')}
+  noindex
+>
+  <section class="shell py-24">
+    <h1 class="text-5xl font-extrabold">{es.notFound.title}</h1>
+    <p class="mt-4 text-xl">{es.notFound.body}</p>
+    <p lang="en" class="mt-1 text-muted">
+      {en.notFound.body}
+    </p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a class="button-primary" href={homePath('es')}>
+        {es.notFound.home}
+      </a>
+      <a class="button-outline" href={homePath('en')} lang="en">
+        {en.notFound.home}
+      </a>
+    </div>
+  </section>
+</BaseLayout>

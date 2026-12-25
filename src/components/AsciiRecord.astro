@@ -1,0 +1,35 @@
+---
+import { CELL_ASPECT, renderFrame } from '@/lib/ascii/engine';
+import { COLUMNS, recordSampler } from '@/visuals/ascii-record/sampler';
+import Stage from './Stage.astro';
+
+const { label } = Astro.props as { label: string };
+const frame = renderFrame(recordSampler, COLUMNS, 0);
+---
+
+<Stage visual="ascii-record" label={label} class="aspect-square w-full">
+  <div class="ascii">
+    <pre>{frame.base.join('\n')}</pre>
+    <pre class="text-accent">{frame.accent.join('\n')}</pre>
+  </div>
+</Stage>
+
+<style define:vars={{ size: `${100 / COLUMNS / CELL_ASPECT}cqw` }}>
+  .ascii {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    container-type: inline-size;
+  }
+  pre {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    font:
+      600 var(--size) / 1 ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      Consolas,
+      monospace;
+  }
+</style>
