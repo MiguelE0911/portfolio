@@ -3,6 +3,9 @@
   "framework": "astro",
   "buildCommand": "npm run build:deploy",
   "trailingSlash": true,
+  "git": {
+    "deploymentEnabled": { "**": false, "main": true, "preview": true }
+  },
   "headers": [
     {
       "source": "/(.*)",
