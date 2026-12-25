@@ -94,9 +94,14 @@ test('el color y el tema se conservan al navegar y al recargar', async ({ page }
 test('los enlaces externos abren otra pestaña y conservan el portafolio', async ({
   page,
   context,
+  baseURL,
 }) => {
-  // No se visita el sitio real: la prueba no debe depender de la red.
-  await context.route(/^https:/, (route) => route.fulfill({ body: 'externo' }));
+  // Solo se simulan los sitios ajenos: así la prueba también sirve contra producción.
+  const { origin } = new URL(baseURL!);
+  await context.route(
+    (url) => url.origin !== origin,
+    (route) => route.fulfill({ body: 'externo' }),
+  );
   for (const path of ['/', '/en/', '/proyectos/duinovisor/', '/en/projects/duinovisor/']) {
     await ready(page, path);
     const external = page.locator('a[href^="http"]');
