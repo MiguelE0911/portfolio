@@ -19,7 +19,9 @@
     "test:unit": "vitest run",
     "test:e2e": "playwright test",
     "budget": "node scripts/budget.mjs",
-    "shots": "node scripts/shots.mjs"
+    "shots": "node scripts/shots.mjs",
+    "build:deploy": "astro build && node scripts/csp.mjs",
+    "csp": "node scripts/csp.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
@@ -50,5 +52,12 @@
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.77.0",
     "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "svgo": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0"
+    },
+    "domutils": "^4.1.2"
   }
 }
