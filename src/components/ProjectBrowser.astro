@@ -7,6 +7,7 @@ import type { Locale } from '@/i18n/routes';
 import { ui } from '@/i18n/ui';
 import type { Project } from '@/lib/projects';
 import ProjectCard from './ProjectCard.astro';
+import Stage from './Stage.astro';
 
 interface Props {
   projects: Project[];
@@ -26,6 +27,7 @@ const t = ui[locale].projects;
   <div class="crate-front" aria-hidden="true">
     <span>{t.crateLabel}</span>
   </div>
+  <Stage visual="ascii-dust" overlay class="dust" />
   <div class="controls">
     <button type="button" class="tap control" data-step="-1" aria-label={t.previous}>
       <svg viewBox="0 0 24 24" class="size-6" aria-hidden="true">
@@ -57,6 +59,7 @@ const t = ui[locale].projects;
 
     & .crate-back,
     & .crate-front,
+    & .dust,
     & .controls,
     & .open {
       display: none;
@@ -258,6 +261,14 @@ const t = ui[locale].projects;
       display: block;
       align-self: end;
       width: calc(var(--size) * 1.14);
+      pointer-events: none;
+    }
+    & .dust {
+      grid-area: stack;
+      display: block;
+      z-index: 70;
+      width: calc(var(--size) * 1.4);
+      height: 100%;
       pointer-events: none;
     }
     & .crate-back {

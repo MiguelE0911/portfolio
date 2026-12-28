@@ -11,7 +11,9 @@ export const visuals = {
   'ascii-record': { load: () => import('@/visuals/ascii-record') },
   'ascii-cover': { load: () => import('@/visuals/ascii-cover') },
   'ascii-equalizer': { load: () => import('@/visuals/ascii-equalizer') },
-  'ascii-walkman': { load: () => import('@/visuals/ascii-walkman') },
+  'ascii-cassette': { load: () => import('@/visuals/ascii-cassette') },
+  'ascii-star': { load: () => import('@/visuals/ascii-star') },
+  'ascii-dust': { load: () => import('@/visuals/ascii-dust') },
   'half-record': { load: () => import('@/visuals/half-record') },
   'vinyl-3d': { load: () => import('@/visuals/vinyl-3d/index.svelte'), webgl: true },
 } satisfies Record<string, VisualDefinition>;

@@ -58,3 +58,5 @@ export function settle(position: number, velocity: number, count: number, endles
 
 /** Se emite en `document` cuando el filtro cambia qué proyectos se ven. */
 export const FILTER_EVENT = 'projects:filter';
+/** Se emite en `document` cada vez que un disco pasa al frente; `detail` es la velocidad. */
+export const RIFFLE_EVENT = 'projects:riffle';

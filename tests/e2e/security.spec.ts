@@ -30,6 +30,11 @@ test('todo funciona con las cabeceras de producción', async ({ page }) => {
   const ascii = page.locator('[data-visual="ascii-record"]');
   await ascii.scrollIntoViewIfNeeded();
   await expect(ascii).toHaveAttribute('data-state', 'running');
+  for (const visual of ['ascii-cassette', 'ascii-star', 'ascii-dust']) {
+    const piece = page.locator(`[data-visual="${visual}"]`);
+    await piece.scrollIntoViewIfNeeded();
+    await expect(piece).toHaveAttribute('data-state', 'running');
+  }
   await openProject(page, 'Kobra');
   await expect(page).toHaveURL('/proyectos/kobra/');
   await page.getByRole('button', { name: 'Activar sonido de vinilo' }).click();

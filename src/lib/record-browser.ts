@@ -3,6 +3,7 @@ import {
   carouselPlacement,
   cratePlacement,
   FILTER_EVENT,
+  RIFFLE_EVENT,
   loops,
   modulo,
   settle,
@@ -98,7 +99,7 @@ class RecordBrowser extends HTMLElement {
 
   private moveTo(target: number) {
     this.target = target;
-    this.mark();
+    this.riffle();
     chosen = this.records[this.index]?.dataset['project'];
     if (currentQuality() === 'static') {
       this.position = target;
@@ -142,12 +143,21 @@ class RecordBrowser extends HTMLElement {
 
   private mark() {
     const selected = this.records[this.index];
+    const changed = selected && !selected.hasAttribute('data-selected');
     this.querySelectorAll('[data-selected]').forEach(
       (record) => record !== selected && record.removeAttribute('data-selected'),
     );
     selected?.setAttribute('data-selected', '');
     this.querySelector('[data-counter]')!.textContent =
       `${this.index + 1} / ${this.records.length}`;
+    return changed;
+  }
+
+  /** Marca el disco elegido y, si cambió, avisa para levantar polvo. */
+  private riffle() {
+    if (this.mark()) {
+      document.dispatchEvent(new CustomEvent(RIFFLE_EVENT, { detail: this.velocity }));
+    }
   }
 
   private announce() {
@@ -222,7 +232,7 @@ class RecordBrowser extends HTMLElement {
     drag.at = event.timeStamp;
     this.position = next;
     this.target = settle(next, 0, this.records.length, this.endless);
-    this.mark();
+    this.riffle();
     this.render();
   }
 

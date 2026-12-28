@@ -9,8 +9,9 @@ import ExternalLink from './ExternalLink.astro';
 import ProjectFilter from './islands/ProjectFilter.svelte';
 import ViewSwitch from './islands/ViewSwitch.svelte';
 import ProjectBrowser from './ProjectBrowser.astro';
-import { COLUMNS, walkmanSampler } from '@/visuals/ascii-walkman/sampler';
+import { cassetteSampler, COLUMNS, ROWS, START } from '@/visuals/ascii-cassette/sampler';
 import AsciiStage from './AsciiStage.astro';
+import JoestarStar from './JoestarStar.astro';
 
 const { locale } = Astro.props as { locale: Locale };
 const t = ui[locale];
@@ -52,15 +53,16 @@ const languages = [...new Set(projects.flatMap((p) => p.data.languages))];
     </div>
   </section>
 
-  <section id={SECTIONS.about} class="shell grid gap-8 py-20 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+  <section id={SECTIONS.about} class="shell grid gap-8 py-20 lg:grid-cols-[1.1fr_1.2fr] lg:gap-14">
     <div>
       <h2 class="rise text-4xl font-extrabold sm:text-5xl">{t.about.heading}</h2>
       <AsciiStage
-        visual="ascii-walkman"
+        visual="ascii-cassette"
         label={t.about.visual}
-        sampler={walkmanSampler}
+        sampler={cassetteSampler(START.yaw, START.pitch, 0)}
         columns={COLUMNS}
-        class="mx-auto mt-8 max-w-sm cursor-pointer lg:mx-0"
+        rows={ROWS}
+        class="mx-auto mt-6 max-w-lg cursor-grab active:cursor-grabbing lg:mx-0"
       />
     </div>
     <div class="rise max-w-[62ch] space-y-5 self-center">
@@ -72,26 +74,31 @@ const languages = [...new Set(projects.flatMap((p) => p.data.languages))];
   </section>
 
   <section id={SECTIONS.contact} class="shell pb-20">
-    <div class="rise rounded-lg bg-sleeve px-6 py-12 text-white sm:px-12">
-      <h2 class="text-4xl font-extrabold sm:text-5xl">{t.contact.heading}</h2>
-      <p class="mt-3 max-w-[50ch]">{t.contact.body}</p>
-      <ul class="mt-6 flex flex-wrap gap-x-8 gap-y-1 text-lg font-semibold">
-        <li>
-          <a class="tap underline underline-offset-4" href={`mailto:${site.email}`}>
-            {site.email}
-          </a>
-        </li>
-        <li>
-          <ExternalLink {locale} class="tap underline underline-offset-4" href={site.linkedin}>
-            LinkedIn
-          </ExternalLink>
-        </li>
-        <li>
-          <ExternalLink {locale} class="tap underline underline-offset-4" href={site.github}>
-            GitHub
-          </ExternalLink>
-        </li>
-      </ul>
+    <div class="rise grid items-center gap-8 rounded-lg bg-sleeve px-6 py-12 text-white sm:px-12 md:grid-cols-[1fr_20rem] md:py-8">
+      <div>
+        <h2 class="text-4xl font-extrabold sm:text-5xl">{t.contact.heading}</h2>
+        <p class="mt-3 max-w-[50ch]">{t.contact.body}</p>
+        <ul class="mt-6 flex flex-wrap gap-x-8 gap-y-1 text-lg font-semibold">
+          <li>
+            <a class="tap underline underline-offset-4" href={`mailto:${site.email}`}>
+              {site.email}
+            </a>
+          </li>
+          <li>
+            <ExternalLink {locale} class="tap underline underline-offset-4" href={site.linkedin}>
+              LinkedIn
+            </ExternalLink>
+          </li>
+          <li>
+            <ExternalLink {locale} class="tap underline underline-offset-4" href={site.github}>
+              GitHub
+            </ExternalLink>
+          </li>
+        </ul>
+      </div>
+      <div class="mx-auto w-full max-w-64 text-sleeve-ink md:max-w-none">
+        <JoestarStar label={t.contact.visual} />
+      </div>
     </div>
   </section>
 </BaseLayout>

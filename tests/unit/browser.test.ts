@@ -3,8 +3,12 @@ import { renderFrame } from '@/lib/ascii/engine';
 import { carouselPlacement, cratePlacement, settle, stepTarget, wrapDistance } from '@/lib/crate';
 import { angleDelta } from '@/lib/spin';
 import { coverFrame, COLUMNS, ROWS } from '@/visuals/ascii-cover/reveal';
+import * as cassette from '@/visuals/ascii-cassette/sampler';
+import { raiseDust, stepDust, type Mote } from '@/visuals/ascii-dust/motes';
 import * as equalizer from '@/visuals/ascii-equalizer/sampler';
-import * as walkman from '@/visuals/ascii-walkman/sampler';
+import { createParticles, stepParticles } from '@/visuals/ascii-star/particles';
+import { ARM_REST, armAngle, bandAt, stylus } from '@/visuals/half-record/geometry';
+import { STAR, starDepth } from '@/lib/joestar';
 
 describe('caja y carrusel', () => {
   it('en la caja, el disco que pasa cae y desaparece', () => {
@@ -56,9 +60,69 @@ describe('piezas ASCII', () => {
     expect(frame.base).toHaveLength(rows);
     expect(frame.accent[0]!.trim()).not.toBe('');
   });
-  it('los carretes del walkman giran', () => {
-    const draw = (turn: number) => renderFrame(walkman.walkmanSampler, walkman.COLUMNS, turn);
-    expect(draw(0).accent).not.toEqual(draw(0.5).accent);
-    expect(draw(0).base.slice(0, 10)).toEqual(draw(0.5).base.slice(0, 10));
+});
+
+describe('casete 3D', () => {
+  it('cambia al girar y muestra dos lados distintos', () => {
+    const draw = (yaw: number) =>
+      renderFrame(
+        cassette.cassetteSampler(yaw, 0, 0),
+        cassette.COLUMNS,
+        0,
+        cassette.ROWS,
+      ).accent.join('\n');
+    expect(draw(0)).not.toBe(draw(0.6));
+    expect(draw(0)).not.toBe(draw(Math.PI));
   });
+  it('se ve a través del eje de los carretes, pero no de la carcasa', () => {
+    const sample = cassette.cassetteSampler(0, 0, 0);
+    expect(sample(0.345, -0.034, 0).value).toBe(0);
+    expect(sample(0.8, 0, 0).value).toBeGreaterThan(0);
+    expect(sample(0.99, 0, 0).value).toBe(0);
+  });
+});
+
+describe('estrella Joestar', () => {
+  it('tiene cinco puntas desiguales', () => {
+    const lengths = STAR.filter((_, i) => i % 2 === 0).map(([x, y]) => Math.hypot(x, y));
+    expect(lengths).toHaveLength(5);
+    expect(Math.max(...lengths) / Math.min(...lengths)).toBeGreaterThan(1.15);
+    expect(starDepth(0, 0)).toBeGreaterThan(0);
+    expect(starDepth(0.9, 0)).toBeLessThan(0);
+  });
+  it('se dispersa con el puntero y vuelve a formarse', () => {
+    const particles = createParticles();
+    const spread = () =>
+      Math.max(...particles.map((p) => Math.hypot(p.x - p.homeX, p.y - p.homeY)));
+    for (let i = 0; i < 20; i++) stepParticles(particles, 0.05, { x: 0.5, y: 0.5 });
+    expect(spread()).toBeGreaterThan(0.05);
+    for (let i = 0; i < 60; i++) stepParticles(particles, 0.05);
+    expect(spread()).toBeLessThan(0.002);
+  });
+});
+
+describe('brazo y surcos', () => {
+  const fromCenter = (angle: number) => {
+    const { x, y } = stylus(angle);
+    return Math.hypot(x - 200, y - 100);
+  };
+  it('avanza del borde a la etiqueta y reposa fuera del disco', () => {
+    expect(fromCenter(armAngle(0))).toBeCloseTo((112 / 120) * 96, 1);
+    expect(fromCenter(armAngle(1))).toBeCloseTo((46 / 120) * 96, 1);
+    expect(armAngle(2)).toBe(armAngle(1));
+    expect(fromCenter(ARM_REST)).toBeGreaterThan(96);
+  });
+  it('la primera banda es la exterior', () => {
+    expect(bandAt(113, 5)).toBe(0);
+    expect(bandAt(49, 5)).toBe(4);
+    expect(bandAt(20, 5)).toBe(-1);
+  });
+});
+
+it('el polvo se limita y termina por agotarse', () => {
+  let motes: Mote[] = [];
+  for (let i = 0; i < 10; i++) raiseDust(motes, 0.25, 50);
+  expect(motes.length).toBeLessThanOrEqual(90);
+  for (let i = 0; i < 40; i++) motes = stepDust(motes, 0.05);
+  expect(motes).toHaveLength(0);
 });

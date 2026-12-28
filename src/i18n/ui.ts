@@ -34,11 +34,14 @@ const es = {
     ],
     milestone:
       'Presenté DevMatch en el Pitch Challenge de la Feria de Innovación y Emprendimiento Juvenil, Chiriquí 2026.',
-    visual: 'Walkman con audífonos dibujado con caracteres de texto. Tócalo para pausarlo.',
+    visual:
+      'Casete en 3D que gira, dibujado con caracteres de texto. Arrástralo para verlo por ambos lados.',
   },
   contact: {
     heading: 'Contacto',
     body: 'Escríbeme si quieres hablar de un proyecto, una vacante o ingeniería de software.',
+    visual:
+      'Estrella de cinco puntas hecha con caracteres: la marca de los Joestar, de JoJo. Se dispersa al tocarla.',
   },
   project: {
     tracks: 'Características',
@@ -117,11 +120,13 @@ const en: Dictionary = {
     ],
     milestone:
       'I presented DevMatch at the Pitch Challenge of the Feria de Innovación y Emprendimiento Juvenil, Chiriquí 2026.',
-    visual: 'Walkman with headphones drawn with text characters. Tap it to pause.',
+    visual: 'Rotating 3D cassette drawn with text characters. Drag to see both sides.',
   },
   contact: {
     heading: 'Contact',
     body: 'Write to me about a project, a job opening or software engineering in general.',
+    visual:
+      'Five-pointed star made of characters: the Joestar birthmark from JoJo. It scatters when touched.',
   },
   project: {
     tracks: 'Features',

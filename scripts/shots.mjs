@@ -49,7 +49,27 @@ try {
     shot('carousel-1440', '/', 1440, { focus: browserView, view: 'carousel' }),
     shot('carousel-360', '/', 360, { focus: browserView, view: 'carousel' }),
     shot('grid-1440', '/', 1440, { focus: browserView, view: 'grid', colorScheme: 'light' }),
-    shot('about-1440', '/', 1440, { focus: '[data-visual="ascii-walkman"]' }),
+    ...[600, 2600, 5200].map((wait) =>
+      shot(`cassette-${wait}`, '/', 1000, { focus: '[data-visual="ascii-cassette"]', wait }),
+    ),
+    shot('cassette-light-360', '/', 360, {
+      focus: '[data-visual="ascii-cassette"]',
+      colorScheme: 'light',
+    }),
+    shot('star-1440', '/', 1440, { focus: '[data-visual="ascii-star"]' }),
+    shot('star-menace-1440', '/', 1440, {
+      focus: '[data-visual="ascii-star"]',
+      act: (page) => page.locator('[data-visual="ascii-star"]').hover(),
+      wait: 2200,
+    }),
+    shot('star-360', '/', 360, { focus: '[data-visual="ascii-star"]' }),
+    shot('404-1440', '/404.html', 1440, { colorScheme: 'light' }),
+    shot('project-reading-1440', '/proyectos/kobra/', 1440, {
+      disc: true,
+      focus: '.liner-notes',
+      act: (page) => page.locator('[data-track]').nth(3).hover(),
+      wait: 1500,
+    }),
     shot('project-360', '/proyectos/duinovisor/', 360, { colorScheme: 'light', wait: 2500 }),
     shot('project-1440', '/proyectos/kobra/', 1440, { disc: true, wait: 2500 }),
     shot('equalizer-1440', '/proyectos/kobra/', 1440, { disc: true, focus: 'footer', wait: 1500 }),

@@ -1,6 +1,7 @@
 ---
 /** Portada con medio disco asomando a su derecha. Las bandas de surcos son las características. */
 import { COVER_SIZE, type CoverMotif } from '@/lib/cover';
+import { ALBUM, ARM_LENGTH, ARM_REST, GROOVES, PIVOT } from '@/visuals/half-record/geometry';
 import Cover from './Cover.astro';
 import Stage from './Stage.astro';
 
@@ -15,14 +16,15 @@ interface Props {
 const { motif, slug, title, year, bands, label } = Astro.props;
 
 const center = COVER_SIZE / 2;
-const [inner, outer] = [48, 114];
+const { inner, outer } = GROOVES;
 const bandWidth = (outer - inner) / bands;
 const GROOVE = 2.6;
 const grooves = Array.from({ length: bands }, (_, band) => {
-  const start = inner + band * bandWidth + 3;
+  // La primera banda es la exterior, por donde empieza a sonar un LP.
+  const start = outer - (band + 1) * bandWidth + 3;
   const count = Math.max(1, Math.floor((bandWidth - 5) / GROOVE));
   return Array.from({ length: count }, (_, i) => start + i * GROOVE);
-}).flat();
+});
 const titleSize = Math.min(13, 118 / title.length);
 ---
 
@@ -40,11 +42,13 @@ const titleSize = Math.min(13, 118 / title.length);
     >
       <svg viewBox={`0 0 ${COVER_SIZE} ${COVER_SIZE}`} class="size-full" data-spin>
         <circle cx={center} cy={center} r="120" fill="#17141a"></circle>
-        <g fill="none" stroke="#3a3440" stroke-width="0.9">
-          {grooves.map((r) => (
-            <circle cx={center} cy={center} r={r.toFixed(1)} />
-          ))}
-        </g>
+        {grooves.map((band) => (
+          <g class="band" data-band>
+            {band.map((r) => (
+              <circle cx={center} cy={center} r={r.toFixed(1)} />
+            ))}
+          </g>
+        ))}
         <circle cx={center} cy={center} r="42" fill="var(--accent)"></circle>
         <circle
           cx={center}
@@ -73,6 +77,37 @@ const titleSize = Math.min(13, 118 / title.length);
     </Stage>
     <div class="shine" aria-hidden="true"></div>
   </div>
+  <svg class="arm" viewBox={`0 0 ${ALBUM.width} ${ALBUM.height}`} aria-hidden="true">
+    <circle cx={PIVOT.x} cy={PIVOT.y} r="10" fill="var(--raised)" stroke="var(--line)"></circle>
+    <g
+      data-arm="rest"
+      style={`transform:rotate(${ARM_REST}deg);transform-origin:${PIVOT.x}px ${PIVOT.y}px`}
+    >
+      <path
+        d={`M${PIVOT.x} ${PIVOT.y - 10}V${PIVOT.y + ARM_LENGTH - 12}`}
+        stroke="var(--text)"
+        stroke-width="2.6"
+        stroke-linecap="round"
+      ></path>
+      <rect
+        x={PIVOT.x - 4}
+        y={PIVOT.y + ARM_LENGTH - 15}
+        width="8"
+        height="15"
+        rx="1.5"
+        fill="var(--text)"
+      ></rect>
+      <rect
+        x={PIVOT.x - 5}
+        y={PIVOT.y - 13}
+        width="10"
+        height="8"
+        rx="2"
+        fill="var(--muted)"
+      ></rect>
+      <circle cx={PIVOT.x} cy={PIVOT.y} r="4.5" fill="var(--accent)"></circle>
+    </g>
+  </svg>
 </div>
 
 <style>
@@ -95,6 +130,27 @@ const titleSize = Math.min(13, 118 / title.length);
     width: 64%;
     aspect-ratio: 1;
     animation: slide-out 900ms cubic-bezier(0.2, 0.8, 0.2, 1) 350ms backwards;
+  }
+  .band {
+    fill: none;
+    stroke: #3a3440;
+    stroke-width: 0.9;
+    transition: stroke 200ms;
+    &[data-on] {
+      stroke: var(--accent);
+      stroke-width: 1.4;
+    }
+  }
+  .arm {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    overflow: visible;
+    pointer-events: none;
+    filter: drop-shadow(0 3px 3px rgb(0 0 0 / 0.45));
+    & [data-arm] {
+      transition: transform 700ms cubic-bezier(0.3, 0.7, 0.2, 1);
+    }
   }
   /* La luz no gira con el disco. */
   .shine {
