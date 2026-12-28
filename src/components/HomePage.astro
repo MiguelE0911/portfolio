@@ -5,13 +5,12 @@ import { ui } from '@/i18n/ui';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getProjects } from '@/lib/projects';
 import AsciiRecord from './AsciiRecord.astro';
-import ExternalLink from './ExternalLink.astro';
+import Contact from './Contact.astro';
 import ProjectFilter from './islands/ProjectFilter.svelte';
 import ViewSwitch from './islands/ViewSwitch.svelte';
 import ProjectBrowser from './ProjectBrowser.astro';
 import { cassetteSampler, COLUMNS, ROWS, START } from '@/visuals/ascii-cassette/sampler';
 import AsciiStage from './AsciiStage.astro';
-import JoestarStar from './JoestarStar.astro';
 
 const { locale } = Astro.props as { locale: Locale };
 const t = ui[locale];
@@ -73,32 +72,5 @@ const languages = [...new Set(projects.flatMap((p) => p.data.languages))];
     </div>
   </section>
 
-  <section id={SECTIONS.contact} class="shell pb-20">
-    <div class="rise grid items-center gap-8 rounded-lg bg-sleeve px-6 py-12 text-white sm:px-12 md:grid-cols-[1fr_20rem] md:py-8">
-      <div>
-        <h2 class="text-4xl font-extrabold sm:text-5xl">{t.contact.heading}</h2>
-        <p class="mt-3 max-w-[50ch]">{t.contact.body}</p>
-        <ul class="mt-6 flex flex-wrap gap-x-8 gap-y-1 text-lg font-semibold">
-          <li>
-            <a class="tap underline underline-offset-4" href={`mailto:${site.email}`}>
-              {site.email}
-            </a>
-          </li>
-          <li>
-            <ExternalLink {locale} class="tap underline underline-offset-4" href={site.linkedin}>
-              LinkedIn
-            </ExternalLink>
-          </li>
-          <li>
-            <ExternalLink {locale} class="tap underline underline-offset-4" href={site.github}>
-              GitHub
-            </ExternalLink>
-          </li>
-        </ul>
-      </div>
-      <div class="mx-auto w-full max-w-64 text-sleeve-ink md:max-w-none">
-        <JoestarStar label={t.contact.visual} />
-      </div>
-    </div>
-  </section>
+  <Contact locale={locale} />
 </BaseLayout>

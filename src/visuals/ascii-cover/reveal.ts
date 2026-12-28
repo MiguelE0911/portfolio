@@ -25,15 +25,17 @@ export function coverFrame(
   origin: Point,
   time: number,
   pointer?: Point,
+  columns = COLUMNS,
+  rows = ROWS,
 ): AsciiFrame {
   const frame: AsciiFrame = { base: [], accent: [], background: [] };
   const reach = progress * 1.75;
-  for (let row = 0; row < ROWS; row++) {
-    const cells = new Uint8Array(COLUMNS);
+  for (let row = 0; row < rows; row++) {
+    const cells = new Uint8Array(columns);
     let line = '';
-    for (let column = 0; column < COLUMNS; column++) {
-      const x = (column + 0.5) / COLUMNS;
-      const y = (row + 0.5) / ROWS;
+    for (let column = 0; column < columns; column++) {
+      const x = (column + 0.5) / columns;
+      const y = (row + 0.5) / rows;
       const distance = Math.hypot(x - origin.x, y - origin.y) + grain(column, row) * 0.3;
       if (progress <= 0 || distance > reach) {
         line += ' ';
@@ -45,7 +47,7 @@ export function coverFrame(
         ? Math.exp(-(((x - pointer.x) ** 2 + (y - pointer.y) ** 2) / 0.015)) * 0.45
         : 0;
       const texture = grain(column, row) > 0.86 ? 0.12 : 0;
-      line += toChar(Math.max(brightness[row * COLUMNS + column]! * wave, texture) + glow);
+      line += toChar(Math.max(brightness[row * columns + column]! * wave, texture) + glow);
     }
     frame.base.push(line);
     frame.background!.push(cells);

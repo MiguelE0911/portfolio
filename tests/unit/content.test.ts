@@ -1,10 +1,12 @@
 import { readdirSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { LOCALES, projectPath } from '@/i18n/routes';
 import { COVER_MOTIFS, coverMarkup } from '@/lib/covers';
 import { durationOf, PERCUSSION, VOICES } from '@/lib/music/types';
 import { scores } from '@/lib/music/scores';
 import { findParityIssues } from '@/lib/parity';
+import type { Project } from '@/lib/projects';
+import { screenshotsOf } from '@/lib/screenshots';
 
 const files = (locale: string) => readdirSync(`src/content/projects/${locale}`).sort();
 const entry = (id: string, year = 2026) => ({ id, data: { year } });
@@ -18,6 +20,22 @@ describe('contenido', () => {
     expect(findParityIssues([entry('es/a'), entry('en/a')])).toEqual([]);
     expect(findParityIssues([entry('es/a')])).toEqual(['Falta en/a.md']);
     expect(findParityIssues([entry('es/a'), entry('en/a', 2025)])).toHaveLength(1);
+  });
+  it('exige las mismas capturas en ambos idiomas', () => {
+    const shots = (id: string, ...files: string[]) => ({
+      id,
+      data: { screenshots: files.map((src) => ({ src, alt: id, caption: id })) },
+    });
+    expect(findParityIssues([shots('es/a', '1'), shots('en/a', '1')])).toEqual([]);
+    expect(findParityIssues([shots('es/a', '1', '2'), shots('en/a', '1')])).toHaveLength(1);
+  });
+  it('las capturas de ejemplo nunca llegan al sitio publicado', () => {
+    const project = { data: { screenshots: [] } } as unknown as Project;
+    vi.stubEnv('VERCEL_ENV', 'production');
+    expect(screenshotsOf(project, 'es')).toEqual([]);
+    vi.stubEnv('VERCEL_ENV', 'preview');
+    expect(screenshotsOf(project, 'es').length).toBeGreaterThan(0);
+    vi.unstubAllEnvs();
   });
   it('las rutas son equivalentes entre idiomas', () => {
     expect(LOCALES.map((l) => projectPath(l, 'kobra'))).toEqual([

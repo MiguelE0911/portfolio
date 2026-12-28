@@ -30,7 +30,7 @@ test('todo funciona con las cabeceras de producción', async ({ page }) => {
   const ascii = page.locator('[data-visual="ascii-record"]');
   await ascii.scrollIntoViewIfNeeded();
   await expect(ascii).toHaveAttribute('data-state', 'running');
-  for (const visual of ['ascii-cassette', 'ascii-star', 'ascii-dust']) {
+  for (const visual of ['ascii-cassette', 'ascii-tape', 'ascii-star', 'ascii-dust']) {
     const piece = page.locator(`[data-visual="${visual}"]`);
     await piece.scrollIntoViewIfNeeded();
     await expect(piece).toHaveAttribute('data-state', 'running');
@@ -38,11 +38,13 @@ test('todo funciona con las cabeceras de producción', async ({ page }) => {
   await openProject(page, 'Kobra');
   await expect(page).toHaveURL('/proyectos/kobra/');
   await page.getByRole('button', { name: 'Activar sonido' }).click();
-  for (const visual of ['half-record', 'ascii-cover', 'ascii-equalizer']) {
-    const piece = page.locator(`[data-visual="${visual}"]`);
+  for (const visual of ['half-record', 'ascii-cover', 'ascii-develop', 'ascii-equalizer']) {
+    const piece = page.locator(`[data-visual="${visual}"]`).first();
     await piece.scrollIntoViewIfNeeded();
     await expect(piece).toHaveAttribute('data-state', 'running');
   }
+  await page.locator('[data-shot]').first().click();
+  await expect(page.locator('[data-backdrop] canvas')).toBeVisible();
   await page.goto('/404.html');
   await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
   expect(problems).toEqual([]);
