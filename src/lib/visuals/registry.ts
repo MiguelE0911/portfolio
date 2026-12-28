@@ -13,6 +13,7 @@ export const visuals = {
   'ascii-develop': { load: () => import('@/visuals/ascii-develop') },
   'ascii-equalizer': { load: () => import('@/visuals/ascii-equalizer') },
   'ascii-cassette': { load: () => import('@/visuals/ascii-cassette') },
+  'ascii-tape': { load: () => import('@/visuals/ascii-tape') },
   'ascii-star': { load: () => import('@/visuals/ascii-star') },
   'ascii-dust': { load: () => import('@/visuals/ascii-dust') },
   'half-record': { load: () => import('@/visuals/half-record') },

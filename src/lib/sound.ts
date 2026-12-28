@@ -139,6 +139,23 @@ export function setSoundRate(value: number) {
   }
 }
 
+/** Clic mecánico de una tecla de grabadora. Solo suena si el visitante ya activó el sonido. */
+export function playClick() {
+  if (!deck || !wanted.on) return;
+  const { context, fade } = deck;
+  const osc = context.createOscillator();
+  const gain = context.createGain();
+  const now = context.currentTime;
+  osc.type = 'triangle';
+  osc.frequency.setValueAtTime(420, now);
+  osc.frequency.exponentialRampToValueAtTime(90, now + 0.05);
+  gain.gain.setValueAtTime(0.35, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+  osc.connect(gain).connect(fade);
+  osc.start(now);
+  osc.stop(now + 0.1);
+}
+
 /** Slug de la melodía que suena, si hay alguna. */
 export const currentTrack = () => (wanted.on ? track?.slug : undefined);
 

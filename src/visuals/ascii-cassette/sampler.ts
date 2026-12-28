@@ -1,4 +1,5 @@
 import { CELL_ASPECT, type Cell, type Sampler } from '@/lib/ascii/engine';
+import { reelHub } from '@/lib/ascii/reel';
 
 export const COLUMNS = 96;
 export const ROWS = 41;
@@ -39,9 +40,7 @@ function face(u: number, v: number, reel: number, side: 'A' | 'B'): Cell {
     const dy = v - HUB.y;
     const radius = Math.hypot(dx, dy);
     if (radius < HUB.radius) {
-      const angle = Math.atan2(dy, u - Math.sign(u) * HUB.x);
-      const tooth = radius > 0.06 && Math.cos(6 * (angle - reel)) > 0.25;
-      return tooth ? { value: 1, accent: true } : EMPTY;
+      return reelHub((u - Math.sign(u) * HUB.x) / HUB.radius, dy / HUB.radius, reel);
     }
     if (radius < HUB.radius + 0.035) return { value: 1 };
     if (au < 0.22) {
