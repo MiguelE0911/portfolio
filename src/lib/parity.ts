@@ -6,7 +6,7 @@ interface LocalizedEntry {
 }
 
 /** Datos que no se traducen y deben coincidir entre idiomas. */
-const SHARED = ['order', 'year', 'cover', 'languages', 'stack', 'repo', 'demo'] as const;
+const SHARED = ['order', 'year', 'cover', 'tribute', 'languages', 'stack', 'repo', 'demo'] as const;
 
 /** Devuelve los desajustes entre las versiones de cada proyecto. Vacío si todo coincide. */
 export function findParityIssues(entries: readonly LocalizedEntry[]): string[] {

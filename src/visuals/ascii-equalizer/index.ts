@@ -1,11 +1,12 @@
 import { renderFrame } from '@/lib/ascii/engine';
 import { createAsciiPiece } from '@/lib/ascii/piece';
+import { readLevels } from '@/lib/sound';
 import { approach } from '@/lib/spin';
 import type { VisualModule } from '@/lib/visuals/types';
 import { playing } from '@/stores/player';
 import { BARS, COLUMNS, equalizerSampler, levelsAt, ROWS } from './sampler';
 
-/** Barras simuladas: se animan con un disco puesto y suben cerca del puntero. */
+/** Barras de la melodía que suena. En silencio se simulan, y suben cerca del puntero. */
 export const mount: VisualModule['mount'] = ({ host, quality }) => {
   let time = 0;
   let energy = playing.get() ? 1 : 0;
@@ -22,7 +23,7 @@ export const mount: VisualModule['mount'] = ({ host, quality }) => {
     advance(delta) {
       time += delta;
       energy = approach(energy, playing.get() ? 1 : 0, 3, delta);
-      levelsAt(time, energy).forEach((level, bar) => {
+      (readLevels(BARS) ?? levelsAt(time, energy)).forEach((level, bar) => {
         const lift = pointer === undefined ? 0 : Math.exp(-(((bar - pointer) / 2.2) ** 2));
         levels[bar] = approach(levels[bar]!, Math.max(level, lift), 14, delta);
       });

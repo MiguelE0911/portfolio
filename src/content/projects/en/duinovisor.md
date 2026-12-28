@@ -3,7 +3,8 @@ title: DuinoVisor
 summary: 'Control an Arduino board from a desktop or a phone, designed for people who have never used one.'
 order: 3
 year: 2026
-cover: matrix
+cover: prism
+tribute: { album: 'The Dark Side of the Moon', artist: 'Pink Floyd' }
 languages: ['Python', 'C++', 'JavaScript']
 stack: ['Arduino', 'Tkinter', 'pyserial', 'Web Bluetooth', 'PWA']
 role: Interactive desktop visuals and the entire mobile app

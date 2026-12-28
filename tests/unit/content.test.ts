@@ -1,7 +1,9 @@
 import { readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { LOCALES, projectPath } from '@/i18n/routes';
-import { COVER_MOTIFS, coverMarkup } from '@/lib/cover';
+import { COVER_MOTIFS, coverMarkup } from '@/lib/covers';
+import { durationOf, PERCUSSION, VOICES } from '@/lib/music/types';
+import { scores } from '@/lib/music/scores';
 import { findParityIssues } from '@/lib/parity';
 
 const files = (locale: string) => readdirSync(`src/content/projects/${locale}`).sort();
@@ -26,9 +28,43 @@ describe('contenido', () => {
 });
 
 describe.each(COVER_MOTIFS)('portada %s', (motif) => {
-  it('es determinista, distinta según la semilla y válida', () => {
-    expect(coverMarkup(motif, 'a')).toBe(coverMarkup(motif, 'a'));
-    expect(coverMarkup(motif, 'a')).not.toBe(coverMarkup(motif, 'b'));
-    expect(coverMarkup(motif, 'a')).not.toMatch(/NaN|undefined|Infinity/);
+  it('es estable, válida y solo usa los colores del sitio', () => {
+    const markup = coverMarkup(motif);
+    expect(coverMarkup(motif)).toBe(markup);
+    expect(markup).not.toMatch(/NaN|undefined|Infinity/);
+    // Sin identificadores ni colores sueltos: puede repetirse en la página y volverse ASCII.
+    expect(markup).not.toMatch(/ id=|#[0-9a-f]{3}/i);
+    expect(markup.match(/var\(--(?!sleeve\))/)).toBeNull();
+  });
+});
+
+it('cada proyecto tiene su melodía', () => {
+  expect(
+    Object.keys(scores)
+      .map((slug) => `${slug}.md`)
+      .sort(),
+  ).toEqual(files('es'));
+});
+
+describe.each(Object.entries(scores))('melodía de %s', (_, compose) => {
+  const score = compose();
+  it('es estable y dura lo suficiente para no cansar', () => {
+    expect(compose()).toEqual(score);
+    expect(durationOf(score)).toBeGreaterThanOrEqual(40);
+  });
+  it('acompaña la lectura: lenta, espaciada y sin notas estridentes', () => {
+    expect(score.bpm).toBeLessThanOrEqual(90);
+    const melodic = score.notes.filter((note) => !PERCUSSION.includes(note.voice));
+    expect(melodic.length / durationOf(score)).toBeLessThan(5);
+    for (const note of score.notes) {
+      expect(VOICES).toContain(note.voice);
+      expect(note.beat).toBeGreaterThanOrEqual(0);
+      expect(note.beat).toBeLessThan(score.beats);
+      expect(note.velocity).toBeLessThanOrEqual(0.65);
+    }
+    for (const note of melodic) {
+      expect(note.pitch).toBeGreaterThanOrEqual(36);
+      expect(note.pitch).toBeLessThanOrEqual(91);
+    }
   });
 });

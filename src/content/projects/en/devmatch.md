@@ -3,7 +3,8 @@ title: DevMatch
 summary: 'Web platform that matches developers with software projects and supports the team as it forms.'
 order: 1
 year: 2026
-cover: network
+cover: handshake
+tribute: { album: 'Wish You Were Here', artist: 'Pink Floyd' }
 languages: ['Python']
 stack: ['Django', 'PostgreSQL', 'Tailwind CSS', 'OAuth 2.0', 'GitHub Actions']
 role: Integrator and infrastructure lead

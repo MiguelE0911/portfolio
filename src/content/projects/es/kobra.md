@@ -3,7 +3,8 @@ title: Kobra
 summary: 'Sistema de cuentas por cobrar para escritorio: clientes, facturas a crédito, pagos y antigüedad de saldos.'
 order: 4
 year: 2026
-cover: aging
+cover: coil
+tribute: { album: Metallica, artist: Metallica }
 languages: ['C#']
 stack: ['.NET 10', 'WinForms', 'ADO.NET', 'SQL Server']
 role: Líder del proyecto

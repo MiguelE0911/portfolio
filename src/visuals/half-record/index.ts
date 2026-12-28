@@ -1,4 +1,4 @@
-import { setCrackleRate } from '@/lib/crackle';
+import { setSoundRate } from '@/lib/sound';
 import { createSpin } from '@/lib/spin';
 import type { VisualModule } from '@/lib/visuals/types';
 import { activeDisc, playing } from '@/stores/player';
@@ -26,7 +26,7 @@ export const mount: VisualModule['mount'] = ({ host, quality }) => {
     fps: quality === 'full' ? 60 : 30,
     onChange(angle, velocity) {
       platter.style.transform = `rotate(${angle.toFixed(3)}rad)`;
-      setCrackleRate(velocity / CRUISE);
+      setSoundRate(velocity / CRUISE);
     },
   });
 
@@ -71,7 +71,7 @@ export const mount: VisualModule['mount'] = ({ host, quality }) => {
   return {
     pause() {
       spin.pause();
-      setCrackleRate(1);
+      setSoundRate(1);
     },
     resume: spin.resume,
     destroy() {
@@ -79,7 +79,7 @@ export const mount: VisualModule['mount'] = ({ host, quality }) => {
       stops.forEach((stop) => stop());
       highlight(-1);
       spin.destroy();
-      setCrackleRate(1);
+      setSoundRate(1);
     },
   };
 };

@@ -1,6 +1,6 @@
 import { rowsFor, toChar, type AsciiFrame } from '@/lib/ascii/engine';
 
-export const COLUMNS = 46;
+export const COLUMNS = 60;
 export const ROWS = rowsFor(COLUMNS);
 
 export interface Point {

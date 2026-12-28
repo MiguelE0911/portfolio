@@ -31,16 +31,6 @@ test('el disco sigue puesto y girando al navegar', async ({ page }) => {
   await expect(platter(page)).toHaveCount(0);
 });
 
-test('el sonido se activa sin errores y no arranca solo', async ({ page }) => {
-  const errors: string[] = [];
-  page.on('pageerror', (e) => errors.push(e.message));
-  await ready(page, '/proyectos/sigbc/');
-  await page.getByRole('button', { name: 'Poner este disco' }).click();
-  await page.getByRole('button', { name: 'Activar sonido de vinilo' }).click();
-  await expect(page.getByRole('button', { name: 'Silenciar' })).toBeVisible();
-  expect(errors).toEqual([]);
-});
-
 test('el tocadiscos cambia de idioma con la página', async ({ page }) => {
   await ready(page, '/proyectos/devmatch/');
   await page.getByRole('button', { name: 'Poner este disco' }).click();

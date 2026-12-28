@@ -3,7 +3,8 @@ title: Forty Five Jewelry
 summary: 'Tienda en línea para una joyería de David, Chiriquí, con un visualizador de anillos en 3D.'
 order: 5
 year: 2026
-cover: gem
+cover: owl
+tribute: { album: 'Diamond Eyes', artist: 'Deftones' }
 languages: ['TypeScript']
 stack: ['Next.js', 'Supabase', 'Three.js', 'Vercel']
 role: Líder del proyecto

@@ -1,6 +1,6 @@
 ---
 /** Portada con medio disco asomando a su derecha. Las bandas de surcos son las características. */
-import { COVER_SIZE, type CoverMotif } from '@/lib/cover';
+import { COVER_SIZE, type CoverMotif } from '@/lib/covers';
 import { ALBUM, ARM_LENGTH, ARM_REST, GROOVES, PIVOT } from '@/visuals/half-record/geometry';
 import Cover from './Cover.astro';
 import Stage from './Stage.astro';
@@ -85,7 +85,7 @@ const titleSize = Math.min(13, 118 / title.length);
     >
       <path
         d={`M${PIVOT.x} ${PIVOT.y - 10}V${PIVOT.y + ARM_LENGTH - 12}`}
-        stroke="var(--text)"
+        stroke="var(--metal)"
         stroke-width="2.6"
         stroke-linecap="round"
       ></path>
@@ -95,7 +95,7 @@ const titleSize = Math.min(13, 118 / title.length);
         width="8"
         height="15"
         rx="1.5"
-        fill="var(--text)"
+        fill="var(--metal)"
       ></rect>
       <rect
         x={PIVOT.x - 5}
@@ -103,7 +103,7 @@ const titleSize = Math.min(13, 118 / title.length);
         width="10"
         height="8"
         rx="2"
-        fill="var(--muted)"
+        fill="var(--metal)"
       ></rect>
       <circle cx={PIVOT.x} cy={PIVOT.y} r="4.5" fill="var(--accent)"></circle>
     </g>
@@ -142,6 +142,8 @@ const titleSize = Math.min(13, 118 / title.length);
     }
   }
   .arm {
+    /* Fijo, como el negro del vinilo: debe verse sobre el disco en ambos temas. */
+    --metal: #d5d0dc;
     position: absolute;
     inset: 0;
     z-index: 2;

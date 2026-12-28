@@ -16,7 +16,8 @@ interface Props {
 const { locale, project } = Astro.props;
 const t = ui[locale];
 const slug = slugOf(project);
-const { title, summary, cover, year, role, stack, languages, tracks, repo, demo } = project.data;
+const { title, summary, cover, year, role, stack, languages, tracks, repo, demo, tribute } =
+  project.data;
 const { Content } = await render(project);
 ---
 
@@ -86,6 +87,10 @@ const { Content } = await render(project);
             {role && <dd>{role}</dd>}
             <dt class="text-muted">{t.project.stack}</dt>
             <dd>{[...new Set([...languages, ...stack])].join(', ')}</dd>
+            <dt class="text-muted">{t.project.cover}</dt>
+            <dd>
+              {t.project.tribute} <cite>{tribute.album}</cite>, {tribute.artist}
+            </dd>
           </dl>
         </section>
       </div>

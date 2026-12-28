@@ -1,6 +1,6 @@
 import { renderFrame } from '@/lib/ascii/engine';
 import { createAsciiPiece } from '@/lib/ascii/piece';
-import { setCrackleRate } from '@/lib/crackle';
+import { setSoundRate } from '@/lib/sound';
 import { createSpin } from '@/lib/spin';
 import type { VisualModule } from '@/lib/visuals/types';
 import { COLUMNS, recordSampler } from './sampler';
@@ -23,7 +23,7 @@ export const mount: VisualModule['mount'] = ({ host, quality }) => {
     fps,
     onChange(next, velocity) {
       angle = next;
-      setCrackleRate(velocity / CRUISE);
+      setSoundRate(velocity / CRUISE);
       piece.draw();
     },
   });
@@ -31,14 +31,14 @@ export const mount: VisualModule['mount'] = ({ host, quality }) => {
   return {
     pause() {
       spin.pause();
-      setCrackleRate(1);
+      setSoundRate(1);
     },
     resume: spin.resume,
     refreshTheme: piece.refreshTheme,
     destroy() {
       spin.destroy();
       piece.destroy();
-      setCrackleRate(1);
+      setSoundRate(1);
     },
   };
 };
