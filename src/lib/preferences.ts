@@ -9,6 +9,11 @@ export const QUALITIES = ['auto', 'static', 'light', 'full'] as const;
 export type Quality = (typeof QUALITIES)[number];
 export type ResolvedQuality = Exclude<Quality, 'auto'>;
 
+/** Formas de recorrer los proyectos. Sin JavaScript siempre se ve la cuadrícula. */
+export const VIEWS = ['crate', 'carousel', 'grid'] as const;
+export type View = (typeof VIEWS)[number];
+export const DEFAULT_VIEW: View = 'crate';
+
 export interface DeviceHints {
   reducedMotion: boolean;
   saveData: boolean;
@@ -25,6 +30,6 @@ export function resolveQuality(preference: Quality, hints: DeviceHints): Resolve
 }
 
 /** Se ejecuta en <head> antes de pintar para que no parpadee el tema. */
-export const bootScript = `(()=>{const a=()=>{try{const d=document.documentElement.dataset,g=k=>localStorage.getItem('${STORAGE_PREFIX}'+k),v=g('vinyl'),m=g('mode');if(${JSON.stringify(
+export const bootScript = `(()=>{const a=()=>{const d=document.documentElement.dataset;d.view='${DEFAULT_VIEW}';try{const g=k=>localStorage.getItem('${STORAGE_PREFIX}'+k),v=g('vinyl'),m=g('mode'),w=g('view');if(${JSON.stringify(
   VINYLS.map((v) => v.id),
-)}.includes(v))d.vinyl=v;if(m==='light'||m==='dark')d.mode=m}catch{}};a();document.addEventListener('astro:after-swap',a)})()`;
+)}.includes(v))d.vinyl=v;if(m==='light'||m==='dark')d.mode=m;if(${JSON.stringify(VIEWS)}.includes(w))d.view=w;if(g('quality')==='static')d.quality='static'}catch{}};a();document.addEventListener('astro:after-swap',a)})()`;

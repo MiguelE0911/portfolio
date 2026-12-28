@@ -1,0 +1,61 @@
+---
+/** `Stage` cuya versión estática es un fotograma ASCII generado en el build. */
+import type { HTMLAttributes } from 'astro/types';
+import {
+  CELL_ASPECT,
+  renderFrame,
+  rowsFor,
+  type AsciiFrame,
+  type Sampler,
+} from '@/lib/ascii/engine';
+import type { VisualName } from '@/lib/visuals/registry';
+import Stage from './Stage.astro';
+
+interface Props extends HTMLAttributes<'div'> {
+  visual: VisualName;
+  sampler?: Sampler;
+  /** Fotograma ya dibujado, para piezas con rótulos. Sustituye a `sampler`. */
+  frame?: AsciiFrame;
+  columns: number;
+  rows?: number;
+  label?: string;
+}
+const {
+  visual,
+  sampler = () => ({ value: 0 }),
+  columns,
+  rows = rowsFor(columns),
+  frame = renderFrame(sampler, columns, 0, rows),
+  label,
+  class: className,
+  ...rest
+} = Astro.props;
+const ratio = `aspect-ratio:${columns * CELL_ASPECT}/${rows}`;
+---
+
+<Stage visual={visual} label={label} class={`w-full ${className ?? ''}`} style={ratio} {...rest}>
+  <div class="ascii">
+    <pre>{frame.base.join('\n')}</pre>
+    <pre class="text-accent">{frame.accent.join('\n')}</pre>
+  </div>
+</Stage>
+
+<style define:vars={{ size: `${100 / columns / CELL_ASPECT}cqw` }}>
+  .ascii {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    container-type: inline-size;
+  }
+  pre {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    font:
+      600 var(--size) / 1 ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      Consolas,
+      monospace;
+  }
+</style>

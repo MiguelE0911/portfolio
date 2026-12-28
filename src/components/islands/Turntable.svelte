@@ -1,5 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import { cubicOut } from 'svelte/easing';
+  import { fly } from 'svelte/transition';
   import { projectPath, type Locale } from '@/i18n/routes';
   import type { Dictionary } from '@/i18n/ui';
   import { currentQuality, onQualityChange } from '@/lib/device';
@@ -11,6 +13,9 @@
     putDisc,
     removeDisc,
     sound,
+    toggleSound,
+    changeVolume,
+    volume,
     type Disc,
   } from '@/stores/player';
 
@@ -68,6 +73,7 @@
 <section aria-label={labels.label} data-turntable={disc ? 'on' : 'off'}>
   {#if disc}
     <div
+      transition:fly={{ y: 120, duration: canSpin ? 450 : 0, easing: cubicOut }}
       class="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-raised pb-[env(safe-area-inset-bottom)] sm:inset-x-auto sm:right-5 sm:bottom-5 sm:w-96 sm:rounded-xl sm:border sm:pb-0 sm:shadow-xl"
     >
       <div class="flex items-center gap-3 px-3 py-2">
@@ -131,7 +137,7 @@
               type="button"
               class="tap"
               aria-label={$sound ? labels.soundOff : labels.soundOn}
-              onclick={() => sound.set(!$sound)}
+              onclick={toggleSound}
             >
               {@render icon(
                 $sound
@@ -139,6 +145,19 @@
                   : 'M4 9v6h4l5 4.500v-15L8 9zM15 9.700 16.200 8.500 18.500 10.800 20.800 8.500 22 9.700 19.700 12 22 14.300 20.800 15.500 18.500 13.200 16.200 15.500 15 14.300 17.300 12z',
               )}
             </button>
+            <!-- En pantallas táctiles el volumen se controla con el propio teléfono. -->
+            {#if $sound}
+              <input
+                type="range"
+                min="0"
+                max="1"
+                step="0.05"
+                value={$volume}
+                oninput={(event) => changeVolume(event.currentTarget.valueAsNumber)}
+                aria-label={labels.volume}
+                class="hidden w-20 self-center accent-accent pointer-fine:block"
+              />
+            {/if}
           </div>
         </div>
         <button

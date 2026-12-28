@@ -6,7 +6,13 @@ interface LocalizedEntry {
 }
 
 /** Datos que no se traducen y deben coincidir entre idiomas. */
-const SHARED = ['order', 'year', 'cover', 'languages', 'stack', 'repo', 'demo'] as const;
+const SHARED = ['order', 'year', 'cover', 'tribute', 'languages', 'stack', 'repo', 'demo'] as const;
+
+/** Rutas de las capturas: sus textos se traducen, pero las imágenes son las mismas. */
+function imagesOf({ data }: LocalizedEntry): string {
+  const shots = (data['screenshots'] ?? []) as { src: unknown }[];
+  return JSON.stringify(shots.map((shot) => shot.src));
+}
 
 /** Devuelve los desajustes entre las versiones de cada proyecto. Vacío si todo coincide. */
 export function findParityIssues(entries: readonly LocalizedEntry[]): string[] {
@@ -20,6 +26,9 @@ export function findParityIssues(entries: readonly LocalizedEntry[]): string[] {
     });
     const [first, second] = versions;
     if (!first || !second) continue;
+    if (imagesOf(first) !== imagesOf(second)) {
+      issues.push(`${slug}: "screenshots" no usa las mismas imágenes en ambos idiomas`);
+    }
     for (const key of SHARED) {
       if (JSON.stringify(first.data[key]) !== JSON.stringify(second.data[key])) {
         issues.push(`${slug}: "${key}" no coincide entre idiomas`);

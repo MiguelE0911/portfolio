@@ -1,18 +1,29 @@
 ---
-import { COVER_SIZE, coverMarkup, type CoverMotif } from '@/lib/cover';
+import { COVER_SIZE, coverMarkup, type CoverMotif } from '@/lib/covers';
+import Stage from './Stage.astro';
 
 interface Props {
   motif: CoverMotif;
   slug: string;
+  /** `hover`: se vuelve ASCII al señalarla. `auto`: también sola, al poco de abrir. */
+  reveal?: 'hover' | 'auto';
 }
-const { motif, slug } = Astro.props;
+const { motif, slug, reveal = 'hover' } = Astro.props;
 ---
 
-<svg
-  viewBox={`0 0 ${COVER_SIZE} ${COVER_SIZE}`}
-  class="block aspect-square w-full rounded-sm bg-sleeve text-sleeve-ink"
-  fill="currentColor"
-  aria-hidden="true"
+<div
+  data-cover={slug}
+
+  class="overflow-hidden rounded-sm"
   transition:name={`cover-${slug}`}
-  set:html={coverMarkup(motif, slug)}
-/>
+>
+  <Stage visual="ascii-cover" overlay data-reveal={reveal} class="aspect-square w-full">
+    <svg
+      viewBox={`0 0 ${COVER_SIZE} ${COVER_SIZE}`}
+      class="block size-full bg-sleeve text-sleeve-ink"
+      fill="currentColor"
+      aria-hidden="true"
+      set:html={coverMarkup(motif)}
+    />
+  </Stage>
+</div>

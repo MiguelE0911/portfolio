@@ -1,0 +1,17 @@
+---
+import { COLUMNS, equalizerSampler, levelsAt, ROWS } from '@/visuals/ascii-equalizer/sampler';
+import AsciiStage from './AsciiStage.astro';
+---
+
+<!-- Decorativo: en móvil se recorta a los lados para que los caracteres no queden diminutos. -->
+<div class="shell">
+  <div class="flex justify-center overflow-hidden">
+    <AsciiStage
+      visual="ascii-equalizer"
+      sampler={equalizerSampler(levelsAt(0, 0))}
+      columns={COLUMNS}
+      rows={ROWS}
+      class="min-w-[36rem] shrink-0"
+    />
+  </div>
+</div>

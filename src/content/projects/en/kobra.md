@@ -3,7 +3,8 @@ title: Kobra
 summary: 'Desktop accounts-receivable system: customers, credit invoices, payments and balance aging.'
 order: 4
 year: 2026
-cover: aging
+cover: coil
+tribute: { album: Metallica, artist: Metallica }
 languages: ['C#']
 stack: ['.NET 10', 'WinForms', 'ADO.NET', 'SQL Server']
 role: Project lead

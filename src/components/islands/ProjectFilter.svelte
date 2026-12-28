@@ -1,5 +1,7 @@
 <script lang="ts">
   import type { Dictionary } from '@/i18n/ui';
+  import { morphProjects } from '@/lib/morph';
+  import { FILTER_EVENT } from '@/lib/crate';
 
   interface Props {
     languages: string[];
@@ -15,18 +17,17 @@
   function select(language: string | null) {
     selected = language;
     const cards = [...document.querySelectorAll<HTMLElement>('[data-project]')];
-    for (const card of cards) {
-      card.hidden = language !== null && !card.dataset['languages']!.split('|').includes(language);
-    }
-    override = cards.filter((card) => !card.hidden).length;
+    const matches = (card: HTMLElement) =>
+      language === null || card.dataset['languages']!.split('|').includes(language);
+    override = cards.filter(matches).length;
+    morphProjects(() => {
+      for (const card of cards) card.hidden = !matches(card);
+      document.dispatchEvent(new Event(FILTER_EVENT));
+    });
   }
 </script>
 
-<div
-  class="js-only mt-6 flex flex-wrap items-center gap-2"
-  role="group"
-  aria-label={labels.filterLabel}
->
+<div class="js-only flex flex-wrap items-center gap-2" role="group" aria-label={labels.filterLabel}>
   {#each [null, ...languages] as language (language)}
     <button
       type="button"

@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
+import { openProject } from './helpers';
 
 interface HeaderRule {
   headers: { key: string; value: string }[];
@@ -26,15 +27,24 @@ test('todo funciona con las cabeceras de producción', async ({ page }) => {
   expect(response!.headers()['content-security-policy']).toContain("default-src 'none'");
   await expect(page.locator('html')).toHaveAttribute('data-vinyl', 'green');
   await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
-  const ascii = page.locator('visual-stage');
+  const ascii = page.locator('[data-visual="ascii-record"]');
   await ascii.scrollIntoViewIfNeeded();
   await expect(ascii).toHaveAttribute('data-state', 'running');
-  await page.getByRole('link', { name: 'Kobra' }).click();
+  for (const visual of ['ascii-cassette', 'ascii-tape', 'ascii-star', 'ascii-dust']) {
+    const piece = page.locator(`[data-visual="${visual}"]`);
+    await piece.scrollIntoViewIfNeeded();
+    await expect(piece).toHaveAttribute('data-state', 'running');
+  }
+  await openProject(page, 'Kobra');
   await expect(page).toHaveURL('/proyectos/kobra/');
-  await page.getByRole('button', { name: 'Activar sonido de vinilo' }).click();
-  const vinyl = page.locator('visual-stage');
-  await vinyl.scrollIntoViewIfNeeded();
-  await expect(vinyl).toHaveAttribute('data-state', 'running', { timeout: 15_000 });
+  await page.getByRole('button', { name: 'Activar sonido' }).click();
+  for (const visual of ['half-record', 'ascii-cover', 'ascii-develop', 'ascii-equalizer']) {
+    const piece = page.locator(`[data-visual="${visual}"]`).first();
+    await piece.scrollIntoViewIfNeeded();
+    await expect(piece).toHaveAttribute('data-state', 'running');
+  }
+  await page.locator('[data-shot]').first().click();
+  await expect(page.locator('[data-backdrop] canvas')).toBeVisible();
   await page.goto('/404.html');
   await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
   expect(problems).toEqual([]);

@@ -2,7 +2,7 @@ import { rowsFor, type AsciiFrame } from './engine';
 
 export interface AsciiCanvas {
   draw(frame: AsciiFrame): void;
-  setColors(base: string, accent: string): void;
+  setColors(base: string, accent: string, background?: string): void;
   destroy(): void;
 }
 
@@ -12,14 +12,14 @@ export function createAsciiCanvas(
   host: HTMLElement,
   columns: number,
   onResize: () => void,
+  rows = rowsFor(columns),
 ): AsciiCanvas {
   const canvas = document.createElement('canvas');
   canvas.setAttribute('aria-hidden', 'true');
   canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%';
   host.append(canvas);
   const ctx = canvas.getContext('2d')!;
-  const rows = rowsFor(columns);
-  let colors = { base: '#888', accent: '#888' };
+  let colors = { base: '#888', accent: '#888', background: 'transparent' };
   let font = '';
 
   function resize() {
@@ -44,6 +44,17 @@ export function createAsciiCanvas(
       ctx.font = font;
       ctx.textBaseline = 'middle';
       const lineHeight = canvas.height / rows;
+      if (frame.background) {
+        const cellWidth = canvas.width / columns;
+        ctx.fillStyle = colors.background;
+        frame.background.forEach((cells, row) =>
+          cells.forEach((on, column) => {
+            // Un píxel de más evita rendijas entre celdas.
+            if (on)
+              ctx.fillRect(column * cellWidth, row * lineHeight, cellWidth + 1, lineHeight + 1);
+          }),
+        );
+      }
       for (const layer of ['base', 'accent'] as const) {
         ctx.fillStyle = colors[layer];
         frame[layer].forEach((line, row) => {
@@ -51,8 +62,8 @@ export function createAsciiCanvas(
         });
       }
     },
-    setColors(base, accent) {
-      colors = { base, accent };
+    setColors(base, accent, background = 'transparent') {
+      colors = { base, accent, background };
     },
     destroy() {
       observer.disconnect();
