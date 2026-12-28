@@ -3,7 +3,8 @@ title: SIGBC
 summary: 'Desktop system for cinema management and ticketing, with PDF tickets and QR codes.'
 order: 6
 year: 2026
-cover: seats
+cover: stands
+tribute: { album: 'The College Dropout', artist: 'Kanye West' }
 languages: ['Java']
 stack: ['Java 21', 'JavaFX', 'CockroachDB', 'iText', 'ZXing']
 role: Project lead

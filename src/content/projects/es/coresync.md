@@ -3,7 +3,8 @@ title: CoreSync
 summary: 'Aplicación de escritorio para administrar y monitorear un equipo Windows por red, con evidencia de cada operación.'
 order: 2
 year: 2026
-cover: signal
+cover: pulse
+tribute: { album: 'Unknown Pleasures', artist: 'Joy Division' }
 languages: ['Python']
 stack: ['PySide6', 'WinRM', 'SMB', 'SSH', 'pytest']
 role: Líder del proyecto

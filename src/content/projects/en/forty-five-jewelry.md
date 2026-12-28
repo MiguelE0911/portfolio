@@ -3,7 +3,8 @@ title: Forty Five Jewelry
 summary: 'Online store for a jewelry business in David, Chiriquí, with a 3D ring viewer.'
 order: 5
 year: 2026
-cover: gem
+cover: owl
+tribute: { album: 'Diamond Eyes', artist: 'Deftones' }
 languages: ['TypeScript']
 stack: ['Next.js', 'Supabase', 'Three.js', 'Vercel']
 role: Project lead

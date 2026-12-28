@@ -1,54 +1,61 @@
 ---
 import { projectPath, type Locale } from '@/i18n/routes';
+import { ui } from '@/i18n/ui';
 import { slugOf, type Project } from '@/lib/projects';
+import { carouselPlacement, cratePlacement } from '@/lib/crate';
 import Cover from './Cover.astro';
 
 interface Props {
   project: Project;
   locale: Locale;
+  index: number;
+  total: number;
 }
-const { project, locale } = Astro.props;
+const { project, locale, index, total } = Astro.props;
 const slug = slugOf(project);
 const { title, summary, cover, languages } = project.data;
+const href = projectPath(locale, slug);
+
+// Posición inicial de cada vista, para que la primera pintura ya sea la definitiva.
+const crate = cratePlacement(index, 0);
+const carousel = carouselPlacement(index, 0, total);
+const start = [
+  `--crate-d:${crate.distance}`,
+  `--crate-layer:${crate.layer}`,
+  `--carousel-d:${carousel.distance}`,
+  `--carousel-layer:${carousel.layer}`,
+  `--carousel-fade:${carousel.opacity}`,
+].join(';');
 ---
 
-<li data-project data-languages={languages.join('|')} class="group relative flex gap-4 sm:block">
-  <div class="sleeve relative w-28 shrink-0 self-start sm:w-auto">
-    <span class="disc" aria-hidden="true"></span>
-    <div class="relative">
-      <Cover motif={cover} slug={slug} />
-    </div>
-  </div>
-  <div class="min-w-0 sm:mt-4">
-    <h3 class="text-xl font-bold">
-      <a
-        href={projectPath(locale, slug)}
-        data-disc={slug}
-        class="group-hover:text-accent after:absolute after:inset-0"
-      >
+<li
+  data-project={slug}
+  data-title={title}
+  data-languages={languages.join('|')}
+  data-selected={index === 0 ? '' : undefined}
+  style={start}
+>
+  <!-- El título ya enlaza al proyecto: la portada es un atajo para el puntero. -->
+  <a class="sleeve" href={href} data-disc={slug} tabindex="-1" aria-hidden="true">
+    <span class="disc"></span>
+    <Cover motif={cover} slug={slug} />
+  </a>
+  <div class="info">
+    <h3 class="title">
+      <a href={href} data-disc={slug} data-title-link class="hover:text-accent">
         {title}
       </a>
     </h3>
-    <p class="mt-1.5 text-base leading-normal text-muted">{summary}</p>
+    <p class="summary">{summary}</p>
     <p class="mt-1.5 text-sm font-semibold">{languages.join(', ')}</p>
+    <a
+      href={href}
+      data-disc={slug}
+      tabindex="-1"
+      aria-hidden="true"
+      class="open button-primary mt-6"
+    >
+      {ui[locale].projects.open}
+    </a>
   </div>
 </li>
-
-<style>
-  /* El vinilo asoma de la funda al señalar o enfocar la tarjeta. */
-  .disc {
-    position: absolute;
-    inset: 4%;
-    border-radius: 50%;
-    background:
-      radial-gradient(circle, var(--accent) 0 17%, transparent 17.5%),
-      repeating-radial-gradient(circle, #17141a 0 3px, #2c2731 3px 4px);
-    transition: transform 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  @media (hover: hover) and (min-width: 40rem) {
-    li:hover .disc,
-    li:focus-within .disc {
-      transform: translateY(-20%) rotate(50deg);
-    }
-  }
-</style>

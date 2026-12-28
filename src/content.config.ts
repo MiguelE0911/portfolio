@@ -1,7 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { COVER_MOTIFS } from './lib/cover';
+import { COVER_MOTIFS } from './lib/covers';
 
 const projects = defineCollection({
   loader: glob({ base: './src/content/projects', pattern: '{es,en}/*.md' }),
@@ -13,6 +13,8 @@ const projects = defineCollection({
     order: z.number().int().positive(),
     year: z.number().int(),
     cover: z.enum(COVER_MOTIFS),
+    /** Álbum al que alude la portada. */
+    tribute: z.object({ album: z.string(), artist: z.string() }),
     /** Lenguajes principales: alimentan el filtro. */
     languages: z.array(z.string()).min(1),
     stack: z.array(z.string()).min(1),

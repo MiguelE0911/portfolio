@@ -1,0 +1,9 @@
+---
+/** Marca de los Joestar. Toma el color de texto de su contenedor. */
+import { COLUMNS, starSampler } from '@/visuals/ascii-star/sampler';
+import AsciiStage from './AsciiStage.astro';
+
+const { label } = Astro.props as { label: string };
+---
+
+<AsciiStage visual="ascii-star" label={label} sampler={starSampler} columns={COLUMNS} />

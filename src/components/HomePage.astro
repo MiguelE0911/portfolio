@@ -7,7 +7,11 @@ import { getProjects } from '@/lib/projects';
 import AsciiRecord from './AsciiRecord.astro';
 import ExternalLink from './ExternalLink.astro';
 import ProjectFilter from './islands/ProjectFilter.svelte';
-import ProjectCard from './ProjectCard.astro';
+import ViewSwitch from './islands/ViewSwitch.svelte';
+import ProjectBrowser from './ProjectBrowser.astro';
+import { cassetteSampler, COLUMNS, ROWS, START } from '@/visuals/ascii-cassette/sampler';
+import AsciiStage from './AsciiStage.astro';
+import JoestarStar from './JoestarStar.astro';
 
 const { locale } = Astro.props as { locale: Locale };
 const t = ui[locale];
@@ -36,22 +40,32 @@ const languages = [...new Set(projects.flatMap((p) => p.data.languages))];
     </div>
   </section>
 
-  <section id={SECTIONS.projects} class="bg-raised py-16 sm:py-20">
+  <!-- `overflow-x-clip`: las portadas en movimiento pueden salirse sin crear scroll. -->
+  <section id={SECTIONS.projects} class="overflow-x-clip bg-raised py-16 sm:py-20">
     <div class="shell">
-      <h2 class="text-4xl font-extrabold sm:text-5xl">{t.projects.heading}</h2>
+      <h2 class="rise text-4xl font-extrabold sm:text-5xl">{t.projects.heading}</h2>
       <p class="mt-3 max-w-[55ch] text-muted">{t.projects.intro}</p>
-      <ProjectFilter client:idle {languages} total={projects.length} labels={t.projects} />
-      <ul class="mt-10 grid gap-8 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-14 lg:grid-cols-3">
-        {projects.map((project) => (
-          <ProjectCard project={project} locale={locale} />
-        ))}
-      </ul>
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+        <ProjectFilter client:idle {languages} total={projects.length} labels={t.projects} />
+        <ViewSwitch client:idle labels={t.projects} />
+      </div>
+      <ProjectBrowser projects={projects} locale={locale} />
     </div>
   </section>
 
-  <section id={SECTIONS.about} class="shell grid gap-8 py-20 lg:grid-cols-[1fr_1.6fr]">
-    <h2 class="text-4xl font-extrabold sm:text-5xl">{t.about.heading}</h2>
-    <div class="max-w-[62ch] space-y-5">
+  <section id={SECTIONS.about} class="shell grid gap-8 py-20 lg:grid-cols-[1.1fr_1.2fr] lg:gap-14">
+    <div>
+      <h2 class="rise text-4xl font-extrabold sm:text-5xl">{t.about.heading}</h2>
+      <AsciiStage
+        visual="ascii-cassette"
+        label={t.about.visual}
+        sampler={cassetteSampler(START.yaw, START.pitch, 0)}
+        columns={COLUMNS}
+        rows={ROWS}
+        class="mx-auto mt-6 max-w-lg cursor-grab active:cursor-grabbing lg:mx-0"
+      />
+    </div>
+    <div class="rise max-w-[62ch] space-y-5 self-center">
       {t.about.body.map((paragraph) => (
         <p>{paragraph}</p>
       ))}
@@ -60,26 +74,31 @@ const languages = [...new Set(projects.flatMap((p) => p.data.languages))];
   </section>
 
   <section id={SECTIONS.contact} class="shell pb-20">
-    <div class="rounded-lg bg-sleeve px-6 py-12 text-white sm:px-12">
-      <h2 class="text-4xl font-extrabold sm:text-5xl">{t.contact.heading}</h2>
-      <p class="mt-3 max-w-[50ch]">{t.contact.body}</p>
-      <ul class="mt-6 flex flex-wrap gap-x-8 gap-y-1 text-lg font-semibold">
-        <li>
-          <a class="tap underline underline-offset-4" href={`mailto:${site.email}`}>
-            {site.email}
-          </a>
-        </li>
-        <li>
-          <ExternalLink {locale} class="tap underline underline-offset-4" href={site.linkedin}>
-            LinkedIn
-          </ExternalLink>
-        </li>
-        <li>
-          <ExternalLink {locale} class="tap underline underline-offset-4" href={site.github}>
-            GitHub
-          </ExternalLink>
-        </li>
-      </ul>
+    <div class="rise grid items-center gap-8 rounded-lg bg-sleeve px-6 py-12 text-white sm:px-12 md:grid-cols-[1fr_20rem] md:py-8">
+      <div>
+        <h2 class="text-4xl font-extrabold sm:text-5xl">{t.contact.heading}</h2>
+        <p class="mt-3 max-w-[50ch]">{t.contact.body}</p>
+        <ul class="mt-6 flex flex-wrap gap-x-8 gap-y-1 text-lg font-semibold">
+          <li>
+            <a class="tap underline underline-offset-4" href={`mailto:${site.email}`}>
+              {site.email}
+            </a>
+          </li>
+          <li>
+            <ExternalLink {locale} class="tap underline underline-offset-4" href={site.linkedin}>
+              LinkedIn
+            </ExternalLink>
+          </li>
+          <li>
+            <ExternalLink {locale} class="tap underline underline-offset-4" href={site.github}>
+              GitHub
+            </ExternalLink>
+          </li>
+        </ul>
+      </div>
+      <div class="mx-auto w-full max-w-64 text-sleeve-ink md:max-w-none">
+        <JoestarStar label={t.contact.visual} />
+      </div>
     </div>
   </section>
 </BaseLayout>

@@ -9,7 +9,7 @@ const es = {
       'Portafolio de Miguel Aparicio, desarrollador de software en Chiriquí, Panamá: sistemas web, de escritorio y conectados a hardware.',
     lead: 'Desarrollo software web, de escritorio y conectado a hardware. Me importa que los datos sigan siendo correctos aunque todo ocurra a la vez.',
     cta: 'Ver proyectos',
-    visual: 'Disco de vinilo girando, dibujado con caracteres de texto',
+    visual: 'Disco de vinilo girando, dibujado con caracteres de texto. Arrástralo para rayarlo.',
   },
   projects: {
     heading: 'Proyectos',
@@ -17,6 +17,13 @@ const es = {
     filterLabel: 'Filtrar por lenguaje',
     all: 'Todos',
     count: { one: '{n} proyecto', other: '{n} proyectos' },
+    viewLabel: 'Forma de ver los proyectos',
+    views: { crate: 'Caja', carousel: 'Carrusel', grid: 'Cuadrícula' },
+    open: 'Abrir proyecto',
+    previous: 'Proyecto anterior',
+    next: 'Siguiente proyecto',
+    position: '{title}, {n} de {total}',
+    crateLabel: 'PROYECTOS · 33⅓ RPM',
   },
   about: {
     heading: 'Sobre mí',
@@ -27,10 +34,14 @@ const es = {
     ],
     milestone:
       'Presenté DevMatch en el Pitch Challenge de la Feria de Innovación y Emprendimiento Juvenil, Chiriquí 2026.',
+    visual:
+      'Casete en 3D que gira, dibujado con caracteres de texto. Arrástralo para verlo por ambos lados.',
   },
   contact: {
     heading: 'Contacto',
     body: 'Escríbeme si quieres hablar de un proyecto, una vacante o ingeniería de software.',
+    visual:
+      'Estrella de cinco puntas hecha con caracteres: la marca de los Joestar, de JoJo. Se dispersa al tocarla.',
   },
   project: {
     tracks: 'Características',
@@ -38,10 +49,12 @@ const es = {
     year: 'Año',
     role: 'Rol',
     stack: 'Tecnologías',
+    cover: 'Portada',
+    tribute: 'Inspirada en',
     demo: 'Abrir el sitio',
     repo: 'Ver el código',
     back: 'Todos los proyectos',
-    visual: 'Vinilo en 3D. Arrástralo para girarlo.',
+    visual: 'Mitad de un disco que gira junto a la portada. Arrástralo para rayarlo.',
   },
   player: {
     label: 'Tocadiscos',
@@ -51,7 +64,8 @@ const es = {
     pause: 'Detener el disco',
     next: 'Siguiente disco',
     previous: 'Disco anterior',
-    soundOn: 'Activar sonido de vinilo',
+    soundOn: 'Activar sonido',
+    volume: 'Volumen',
     soundOff: 'Silenciar',
     close: 'Quitar el disco',
   },
@@ -84,7 +98,7 @@ const en: Dictionary = {
       'Portfolio of Miguel Aparicio, a software developer in Chiriquí, Panama: web, desktop and hardware-connected systems.',
     lead: 'I build web, desktop and hardware-connected software. I care that data stays correct even when everything happens at once.',
     cta: 'See projects',
-    visual: 'Spinning vinyl record drawn with text characters',
+    visual: 'Spinning vinyl record drawn with text characters. Drag to scratch it.',
   },
   projects: {
     heading: 'Projects',
@@ -92,6 +106,13 @@ const en: Dictionary = {
     filterLabel: 'Filter by language',
     all: 'All',
     count: { one: '{n} project', other: '{n} projects' },
+    viewLabel: 'How to browse the projects',
+    views: { crate: 'Crate', carousel: 'Carousel', grid: 'Grid' },
+    open: 'Open project',
+    previous: 'Previous project',
+    next: 'Next project',
+    position: '{title}, {n} of {total}',
+    crateLabel: 'PROJECTS · 33⅓ RPM',
   },
   about: {
     heading: 'About',
@@ -102,10 +123,13 @@ const en: Dictionary = {
     ],
     milestone:
       'I presented DevMatch at the Pitch Challenge of the Feria de Innovación y Emprendimiento Juvenil, Chiriquí 2026.',
+    visual: 'Rotating 3D cassette drawn with text characters. Drag to see both sides.',
   },
   contact: {
     heading: 'Contact',
     body: 'Write to me about a project, a job opening or software engineering in general.',
+    visual:
+      'Five-pointed star made of characters: the Joestar birthmark from JoJo. It scatters when touched.',
   },
   project: {
     tracks: 'Features',
@@ -113,10 +137,12 @@ const en: Dictionary = {
     year: 'Year',
     role: 'Role',
     stack: 'Technologies',
+    cover: 'Cover',
+    tribute: 'Inspired by',
     demo: 'Open the site',
     repo: 'View the code',
     back: 'All projects',
-    visual: '3D vinyl record. Drag to spin it.',
+    visual: 'Half of a record spinning next to the cover. Drag to scratch it.',
   },
   player: {
     label: 'Turntable',
@@ -126,7 +152,8 @@ const en: Dictionary = {
     pause: 'Stop the record',
     next: 'Next record',
     previous: 'Previous record',
-    soundOn: 'Turn on vinyl sound',
+    soundOn: 'Turn on sound',
+    volume: 'Volume',
     soundOff: 'Mute',
     close: 'Remove the record',
   },

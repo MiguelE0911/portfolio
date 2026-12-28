@@ -3,7 +3,8 @@ title: CoreSync
 summary: 'Desktop app to manage and monitor a Windows machine over the network, with evidence of every operation.'
 order: 2
 year: 2026
-cover: signal
+cover: pulse
+tribute: { album: 'Unknown Pleasures', artist: 'Joy Division' }
 languages: ['Python']
 stack: ['PySide6', 'WinRM', 'SMB', 'SSH', 'pytest']
 role: Project lead
