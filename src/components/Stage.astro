@@ -10,13 +10,16 @@ interface Props extends HTMLAttributes<'div'> {
   visual: VisualName;
   /** Descripción para lectores de pantalla. Omítela si es puramente decorativa. */
   label?: string;
+  /** La pieza se dibuja encima y la versión estática sigue visible. */
+  overlay?: boolean;
 }
-const { visual, label, class: className, ...rest } = Astro.props;
+const { visual, label, overlay = false, class: className, ...rest } = Astro.props;
 ---
 
 <visual-stage
   data-visual={visual}
   data-state="static"
+  data-overlay={overlay ? '' : undefined}
   class={className}
   {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': 'true' })}
   {...rest}

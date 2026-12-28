@@ -27,10 +27,17 @@ export const rowsFor = (columns: number) => Math.round(columns * CELL_ASPECT);
 export interface AsciiFrame {
   base: string[];
   accent: string[];
+  /** Celdas que llevan fondo, por fila: `1` si lo lleva. */
+  background?: Uint8Array[];
 }
 
-export function renderFrame(sampler: Sampler, columns: number, time: number): AsciiFrame {
-  const rows = rowsFor(columns);
+/** Sin `rows`, la cuadrícula es cuadrada. */
+export function renderFrame(
+  sampler: Sampler,
+  columns: number,
+  time: number,
+  rows = rowsFor(columns),
+): AsciiFrame {
   const frame: AsciiFrame = { base: [], accent: [] };
   for (let row = 0; row < rows; row++) {
     let base = '';

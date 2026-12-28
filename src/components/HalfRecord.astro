@@ -1,0 +1,120 @@
+---
+/** Portada con medio disco asomando a su derecha. Las bandas de surcos son las características. */
+import { COVER_SIZE, type CoverMotif } from '@/lib/cover';
+import Cover from './Cover.astro';
+import Stage from './Stage.astro';
+
+interface Props {
+  motif: CoverMotif;
+  slug: string;
+  title: string;
+  year: number;
+  bands: number;
+  label: string;
+}
+const { motif, slug, title, year, bands, label } = Astro.props;
+
+const center = COVER_SIZE / 2;
+const [inner, outer] = [48, 114];
+const bandWidth = (outer - inner) / bands;
+const GROOVE = 2.6;
+const grooves = Array.from({ length: bands }, (_, band) => {
+  const start = inner + band * bandWidth + 3;
+  const count = Math.max(1, Math.floor((bandWidth - 5) / GROOVE));
+  return Array.from({ length: count }, (_, i) => start + i * GROOVE);
+}).flat();
+const titleSize = Math.min(13, 118 / title.length);
+---
+
+<div class="album">
+  <div class="cover">
+    <Cover motif={motif} slug={slug} reveal="auto" />
+  </div>
+  <div class="record">
+    <Stage
+      visual="half-record"
+      overlay
+      label={label}
+      data-record={slug}
+      class="size-full cursor-grab overflow-hidden rounded-full active:cursor-grabbing"
+    >
+      <svg viewBox={`0 0 ${COVER_SIZE} ${COVER_SIZE}`} class="size-full" data-spin>
+        <circle cx={center} cy={center} r="120" fill="#17141a"></circle>
+        <g fill="none" stroke="#3a3440" stroke-width="0.9">
+          {grooves.map((r) => (
+            <circle cx={center} cy={center} r={r.toFixed(1)} />
+          ))}
+        </g>
+        <circle cx={center} cy={center} r="42" fill="var(--accent)"></circle>
+        <circle
+          cx={center}
+          cy={center}
+          r="38.5"
+          fill="none"
+          stroke="var(--on-accent)"
+          stroke-width="0.7"
+        ></circle>
+        <g fill="var(--on-accent)" text-anchor="middle" class="font-display font-bold">
+          <text x={center} y={center - 13} font-size={titleSize.toFixed(1)}>
+            {title}
+          </text>
+          <text x={center} y={center + 18} font-size="8">
+            33⅓ RPM
+          </text>
+          <text x={center} y={center + 28} font-size="7">
+            {year}
+          </text>
+          <text x={center - 25} y={center + 3} font-size="9">
+            A
+          </text>
+        </g>
+        <circle cx={center} cy={center} r="3.2" fill="var(--surface)"></circle>
+      </svg>
+    </Stage>
+    <div class="shine" aria-hidden="true"></div>
+  </div>
+</div>
+
+<style>
+  .album {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+  }
+  .cover {
+    position: relative;
+    z-index: 1;
+    width: calc(200% / 3);
+    box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.35);
+  }
+  /* Centrado en el borde derecho de la portada: se ve justo la mitad. */
+  .record {
+    position: absolute;
+    top: 2%;
+    left: calc(200% / 3 - 32%);
+    width: 64%;
+    aspect-ratio: 1;
+    animation: slide-out 900ms cubic-bezier(0.2, 0.8, 0.2, 1) 350ms backwards;
+  }
+  /* La luz no gira con el disco. */
+  .shine {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    pointer-events: none;
+    background: conic-gradient(
+      from 20deg,
+      transparent 0 8%,
+      rgb(255 255 255 / 0.16) 14%,
+      transparent 21% 58%,
+      rgb(255 255 255 / 0.12) 64%,
+      transparent 71%
+    );
+    mask: radial-gradient(circle closest-side, transparent 36%, #000 37%);
+  }
+  @keyframes slide-out {
+    from {
+      transform: translateX(-50%);
+    }
+  }
+</style>

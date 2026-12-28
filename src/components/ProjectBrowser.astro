@@ -1,0 +1,335 @@
+---
+/**
+ * Una sola lista de proyectos con tres disposiciones: caja, carrusel y cuadrícula.
+ * `data-view` en <html> decide cuál; sin JavaScript no existe y queda la cuadrícula.
+ */
+import type { Locale } from '@/i18n/routes';
+import { ui } from '@/i18n/ui';
+import type { Project } from '@/lib/projects';
+import ProjectCard from './ProjectCard.astro';
+
+interface Props {
+  projects: Project[];
+  locale: Locale;
+}
+const { projects, locale } = Astro.props;
+const t = ui[locale].projects;
+---
+
+<record-browser>
+  <ul class="records" role="list">
+    {projects.map((project, index) => (
+      <ProjectCard project={project} locale={locale} index={index} total={projects.length} />
+    ))}
+  </ul>
+  <div class="crate-back" aria-hidden="true"></div>
+  <div class="crate-front" aria-hidden="true">
+    <span>{t.crateLabel}</span>
+  </div>
+  <div class="controls">
+    <button type="button" class="tap control" data-step="-1" aria-label={t.previous}>
+      <svg viewBox="0 0 24 24" class="size-6" aria-hidden="true">
+        <path d="M15 5l-7 7 7 7"></path>
+      </svg>
+    </button>
+    <span data-counter class="min-w-14 text-center font-semibold tabular-nums" aria-hidden="true">
+      1 / {projects.length}
+    </span>
+    <button type="button" class="tap control" data-step="1" aria-label={t.next}>
+      <svg viewBox="0 0 24 24" class="size-6" aria-hidden="true">
+        <path d="M9 5l7 7-7 7"></path>
+      </svg>
+    </button>
+    <p data-status data-template={t.position} class="sr-only" aria-live="polite"></p>
+  </div>
+</record-browser>
+
+<script>
+  import '@/lib/record-browser';
+</script>
+
+<style is:global>
+  record-browser {
+    display: block;
+    margin-top: 2.5rem;
+    /* Las capas de los discos no compiten con el resto de la página. */
+    isolation: isolate;
+
+    & .crate-back,
+    & .crate-front,
+    & .controls,
+    & .open {
+      display: none;
+    }
+    & .title {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+    & .summary {
+      margin-top: 0.375rem;
+      font-size: 1rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    & .sleeve {
+      position: relative;
+      display: block;
+    }
+    & [data-cover] {
+      position: relative;
+    }
+    /* El vinilo asoma de la funda al señalar la portada. */
+    & .disc {
+      position: absolute;
+      inset: 4%;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, var(--accent) 0 17%, transparent 17.5%),
+        repeating-radial-gradient(circle, #17141a 0 3px, #2c2731 3px 4px);
+      transition: transform 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+  }
+
+  /* Los vinilos no viajan con su portada al cambiar de vista. */
+  :root[data-morph] record-browser .disc {
+    visibility: hidden;
+  }
+
+  /* Cuadrícula */
+  :root:not([data-view='crate'], [data-view='carousel']) record-browser {
+    & .records {
+      display: grid;
+      gap: 2rem;
+    }
+    & [data-project]:not([hidden]) {
+      display: flex;
+      gap: 1rem;
+    }
+    & .sleeve {
+      width: 7rem;
+      flex-shrink: 0;
+      align-self: flex-start;
+    }
+    & .info {
+      min-width: 0;
+    }
+    @media (min-width: 40rem) {
+      & .records {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 3.5rem 2rem;
+      }
+      & [data-project]:not([hidden]) {
+        display: block;
+      }
+      & .sleeve {
+        width: auto;
+      }
+      & .info {
+        margin-top: 1rem;
+      }
+    }
+    @media (min-width: 64rem) {
+      & .records {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    @media (hover: hover) and (min-width: 40rem) {
+      & [data-project]:is(:hover, :focus-within) .disc {
+        transform: translateY(-20%) rotate(50deg);
+      }
+    }
+  }
+
+  /* Caja y carrusel: portadas, texto y controles comparten la misma rejilla. */
+  :root:is([data-view='crate'], [data-view='carousel']) record-browser {
+    --size: min(68vw, 21rem);
+    display: grid;
+    justify-items: center;
+
+    & .records,
+    & [data-project]:not([hidden]) {
+      display: contents;
+    }
+    & .sleeve {
+      grid-area: stack;
+      width: var(--size);
+      z-index: var(--layer);
+      opacity: var(--fade, 1);
+      cursor: grab;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-drag: none;
+      will-change: transform;
+    }
+    /* Canto de la funda: separa portadas del mismo color. */
+    & [data-cover] {
+      box-shadow: 0 0 1rem rgb(0 0 0 / 0.45);
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        border: 1.5px solid color-mix(in oklab, var(--sleeve-ink) 45%, transparent);
+        pointer-events: none;
+      }
+    }
+    &[data-dragging] .sleeve {
+      cursor: grabbing;
+    }
+    & [data-project]:not([data-selected]) visual-stage {
+      pointer-events: none;
+    }
+    & .info {
+      grid-area: info;
+      width: 100%;
+      max-width: 34rem;
+      transition:
+        opacity 200ms,
+        transform 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    & [data-project]:not([data-selected]) .info {
+      opacity: 0;
+      transform: translateY(0.75rem);
+      pointer-events: none;
+    }
+    & .title {
+      font-size: clamp(2rem, 6vw, 3.25rem);
+      font-weight: 800;
+    }
+    & .summary {
+      margin-top: 0.75rem;
+      font-size: 1.125rem;
+    }
+    & .open {
+      display: inline-flex;
+    }
+    & .controls {
+      grid-area: controls;
+      display: flex;
+      align-items: center;
+    }
+    & .control {
+      border-radius: 999px;
+      border: 1.5px solid var(--line);
+      transition: border-color 150ms;
+      &:hover {
+        border-color: var(--accent);
+      }
+      & svg {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+    }
+    @media (hover: hover) {
+      & [data-selected] .sleeve:hover .disc {
+        transform: translateY(-14%) rotate(50deg);
+      }
+    }
+  }
+
+  :root[data-view='crate'] record-browser {
+    grid-template: 'stack' auto 'controls' auto 'info' auto / minmax(0, 1fr);
+    row-gap: 1.25rem;
+
+    & [data-project] {
+      --back: max(var(--d, var(--crate-d)), 0);
+      --fall: clamp(0, -1 * var(--d, var(--crate-d)), 1);
+      --layer: var(--crate-layer);
+    }
+    & .sleeve {
+      margin-top: calc(var(--size) * 0.32);
+      transform-origin: 50% 100%;
+      transform: perspective(70rem)
+        translate3d(
+          0,
+          calc(var(--back) * -11.5% + var(--fall) * 4%),
+          calc(var(--back) * -3.25rem + var(--fall) * 6rem)
+        )
+        rotateX(calc(5deg - var(--fall) * 82deg));
+      /* Los discos del fondo quedan en penumbra. */
+      filter: brightness(calc(1 - min(var(--back), 5) * 0.11));
+    }
+    & .crate-back,
+    & .crate-front {
+      grid-area: stack;
+      display: block;
+      align-self: end;
+      width: calc(var(--size) * 1.14);
+      pointer-events: none;
+    }
+    & .crate-back {
+      z-index: 0;
+      height: calc(var(--size) * 0.62);
+      border-radius: 0.375rem;
+      background: color-mix(in oklab, var(--sleeve), #000 55%);
+    }
+    & .crate-front {
+      z-index: 60;
+      display: grid;
+      place-items: center;
+      height: calc(var(--size) * 0.24);
+      margin-bottom: calc(var(--size) * -0.05);
+      border-radius: 0.375rem;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          transparent 0 0.8rem,
+          color-mix(in oklab, var(--sleeve), #000 35%) 0.8rem 0.9rem
+        ),
+        color-mix(in oklab, var(--sleeve), #000 15%);
+      box-shadow: 0 -0.5rem 1.25rem rgb(0 0 0 / 0.35);
+      & span {
+        padding: 0.3em 0.9em;
+        border-radius: 0.2rem;
+        font:
+          600 clamp(0.7rem, 2.6vw, 0.9rem) / 1.2 ui-monospace,
+          Consolas,
+          monospace;
+        background: var(--sleeve-ink);
+        color: #17141a;
+      }
+    }
+    & .controls {
+      margin-top: 1rem;
+    }
+    @media (min-width: 60rem) {
+      grid-template:
+        'stack info' 1fr
+        'stack controls' auto / minmax(0, 1.05fr) minmax(0, 1fr);
+      column-gap: 3rem;
+      & .info {
+        align-self: end;
+      }
+      & .controls {
+        justify-self: start;
+        margin-top: 0.5rem;
+        margin-bottom: 1rem;
+      }
+    }
+  }
+
+  :root[data-view='carousel'] record-browser {
+    --size: min(56vw, 19rem);
+    grid-template: 'stack' auto 'controls' auto 'info' auto / minmax(0, 1fr);
+    row-gap: 1.5rem;
+
+    & [data-project] {
+      --near: clamp(-1, var(--d, var(--carousel-d)), 1);
+      --turn: max(var(--near), -1 * var(--near));
+      --layer: var(--carousel-layer);
+      --fade: var(--carousel-fade);
+    }
+    & .sleeve {
+      margin-block: 2.5rem 0.5rem;
+      transform: translateX(calc(var(--near) * 34% + (var(--d, var(--carousel-d))) * 34%))
+        perspective(60rem) translateZ(calc(var(--turn) * -8rem)) rotateY(calc(var(--near) * -52deg));
+      filter: brightness(calc(1 - var(--turn) * 0.25));
+    }
+    & .info {
+      text-align: center;
+    }
+  }
+</style>

@@ -5,10 +5,9 @@ import { otherLocale, projectPath, sectionPath, type Locale } from '@/i18n/route
 import { ui } from '@/i18n/ui';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { slugOf, type Project } from '@/lib/projects';
-import Cover from './Cover.astro';
 import ExternalLink from './ExternalLink.astro';
+import HalfRecord from './HalfRecord.astro';
 import PlayDisc from './islands/PlayDisc.svelte';
-import VinylStage from './VinylStage.astro';
 
 interface Props {
   locale: Locale;
@@ -27,17 +26,24 @@ const { Content } = await render(project);
   description={summary}
   alternate={projectPath(otherLocale(locale), slug)}
 >
-  <article class="shell pt-4 pb-20">
+  <article class="shell pt-4 pb-20" data-project-page={slug}>
     <a href={sectionPath(locale, 'projects')} class="tap text-muted hover:text-text">
       ← {t.project.back}
     </a>
 
-    <div class="mt-4 grid items-end gap-8 md:grid-cols-[minmax(0,20rem)_1fr] md:gap-12">
-      <div class="max-w-64 md:max-w-none">
-        <Cover motif={cover} slug={slug} />
+    <div class="mt-4 grid items-center gap-8 lg:grid-cols-[minmax(0,30rem)_1fr] lg:gap-12">
+      <div class="max-w-[30rem]">
+        <HalfRecord
+          motif={cover}
+          slug={slug}
+          title={title}
+          year={year}
+          bands={tracks.length}
+          label={t.project.visual}
+        />
       </div>
-      <div>
-        <h1 class="text-[clamp(2.5rem,9vw,5rem)] font-extrabold tracking-[-0.025em]">{title}</h1>
+      <div class="enter">
+        <h1 class="text-[clamp(2.5rem,9vw,4.5rem)] font-extrabold tracking-[-0.025em]">{title}</h1>
         <p class="mt-4 max-w-[48ch] text-xl leading-normal">{summary}</p>
         <div class="mt-6 flex flex-wrap gap-3">
           <PlayDisc client:idle {slug} labels={t.player} />
@@ -55,7 +61,7 @@ const { Content } = await render(project);
       </div>
     </div>
 
-    <div class="mt-16 grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
+    <div class="enter mt-16 grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
       <div class="liner-notes">
         <Content />
       </div>
@@ -72,19 +78,21 @@ const { Content } = await render(project);
       </div>
     </div>
 
-    <div class="mt-16 grid items-center gap-10 rounded-lg bg-raised p-6 sm:p-10 md:grid-cols-2">
-      <div>
-        <h2 class="text-2xl font-bold">{t.project.credits}</h2>
-        <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-3">
-          <dt class="text-muted">{t.project.year}</dt>
-          <dd>{year}</dd>
-          {role && <dt class="text-muted">{t.project.role}</dt>}
-          {role && <dd>{role}</dd>}
-          <dt class="text-muted">{t.project.stack}</dt>
-          <dd>{[...new Set([...languages, ...stack])].join(', ')}</dd>
-        </dl>
-      </div>
-      <VinylStage label={t.project.visual} />
+    <div class="rise mt-16 rounded-lg bg-raised p-6 sm:p-10">
+      <h2 class="text-2xl font-bold">{t.project.credits}</h2>
+      <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-3">
+        <dt class="text-muted">{t.project.year}</dt>
+        <dd>{year}</dd>
+        {role && <dt class="text-muted">{t.project.role}</dt>}
+        {role && <dd>{role}</dd>}
+        <dt class="text-muted">{t.project.stack}</dt>
+        <dd>{[...new Set([...languages, ...stack])].join(', ')}</dd>
+      </dl>
     </div>
   </article>
 </BaseLayout>
+
+<script>
+  // Recuerda este disco para que la caja se abra en él al volver.
+  import '@/lib/record-browser';
+</script>

@@ -2,12 +2,12 @@ import type { Sampler } from '@/lib/ascii/engine';
 
 export const COLUMNS = 72;
 
-/** Vinilo visto desde arriba: surcos, brillo fijo de la luz y etiqueta que gira. */
-export const recordSampler: Sampler = (x, y, time) => {
+/** Vinilo visto desde arriba: surcos, brillo fijo de la luz y etiqueta girada `turn` radianes. */
+export const recordSampler: Sampler = (x, y, turn) => {
   const radius = Math.hypot(x, y) / 0.97;
   if (radius > 1 || radius < 0.05) return { value: 0 };
   const angle = Math.atan2(y, x);
-  const spin = angle - time * 1.6;
+  const spin = angle - turn;
 
   if (radius < 0.36) {
     // Etiqueta: un sector más claro deja ver el giro.

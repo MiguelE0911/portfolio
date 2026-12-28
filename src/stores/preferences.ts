@@ -1,6 +1,15 @@
 import { atom } from 'nanostores';
 import { DEFAULT_VINYL, VINYLS, type VinylId } from '@/config/themes';
-import { MODES, QUALITIES, STORAGE_PREFIX, type Mode, type Quality } from '@/lib/preferences';
+import {
+  DEFAULT_VIEW,
+  MODES,
+  QUALITIES,
+  STORAGE_PREFIX,
+  VIEWS,
+  type Mode,
+  type Quality,
+  type View,
+} from '@/lib/preferences';
 
 function read<T extends string>(key: string, allowed: readonly T[], fallback: T): T {
   if (typeof window === 'undefined') return fallback;
@@ -25,10 +34,20 @@ const vinylIds = VINYLS.map((v) => v.id);
 export const vinyl = atom<VinylId>(read('vinyl', vinylIds, DEFAULT_VINYL));
 export const mode = atom<Mode>(read('mode', MODES, 'system'));
 export const quality = atom<Quality>(read('quality', QUALITIES, 'auto'));
+export const view = atom<View>(read('view', VIEWS, DEFAULT_VIEW));
+
+/** El CSS solo necesita saber si el visitante pidió no ver animaciones. */
+function applyQuality() {
+  const { dataset } = document.documentElement;
+  if (quality.get() === 'static') dataset['quality'] = 'static';
+  else delete dataset['quality'];
+}
 
 function applyToDocument() {
   const { dataset } = document.documentElement;
   dataset['vinyl'] = vinyl.get();
+  dataset['view'] = view.get();
+  applyQuality();
   if (mode.get() === 'system') delete dataset['mode'];
   else dataset['mode'] = mode.get();
 }
@@ -49,6 +68,13 @@ export function setMode(value: Mode) {
 export function setQuality(value: Quality) {
   save('quality', value);
   quality.set(value);
+  applyQuality();
+}
+
+export function setView(value: View) {
+  save('view', value);
+  document.documentElement.dataset['view'] = value;
+  view.set(value);
 }
 
 // Al navegar, el router reemplaza los atributos de <html>. El script de arranque los

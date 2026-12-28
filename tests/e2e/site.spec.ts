@@ -1,17 +1,13 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { openProject, ready } from './helpers';
 
-/** Espera a que las islas (`client:idle`) respondan. */
-async function ready(page: Page, path: string) {
-  await page.goto(path);
-  await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
-}
 const platter = (page: Page) => page.locator('[data-platter]');
 const angle = (page: Page) => platter(page).getAttribute('transform');
 
 test('el disco sigue puesto y girando al navegar', async ({ page }) => {
   await ready(page, '/');
-  await page.getByRole('link', { name: 'Kobra' }).click();
+  await openProject(page, 'Kobra');
   await expect(page).toHaveURL('/proyectos/kobra/');
   const player = page.getByRole('region', { name: 'Tocadiscos' });
   await expect(player.getByRole('link', { name: 'Kobra' })).toBeVisible();
@@ -84,7 +80,7 @@ test('el color y el tema se conservan al navegar y al recargar', async ({ page }
   await expectTheme();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('button', { name: 'Apariencia' })).toBeFocused();
-  await page.getByRole('link', { name: 'CoreSync' }).click();
+  await openProject(page, 'CoreSync');
   await expect(page).toHaveURL('/proyectos/coresync/');
   await expectTheme();
   await page.reload();

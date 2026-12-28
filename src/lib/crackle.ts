@@ -1,6 +1,7 @@
 /** Crepitar de vinilo sintetizado. Vive fuera del DOM, así que sobrevive a la navegación. */
 let context: AudioContext | undefined;
 let output: GainNode | undefined;
+let source: AudioBufferSourceNode | undefined;
 let wantsSound = false;
 
 function createNoise(ctx: AudioContext): AudioBuffer {
@@ -25,7 +26,7 @@ export function setCrackle(on: boolean) {
     context = new AudioContext();
     output = context.createGain();
     output.gain.value = 0;
-    const source = context.createBufferSource();
+    source = context.createBufferSource();
     source.buffer = createNoise(context);
     source.loop = true;
     const filter = context.createBiquadFilter();
@@ -38,4 +39,11 @@ export function setCrackle(on: boolean) {
   if (on) void context.resume();
   output!.gain.setTargetAtTime(on ? 0.6 : 0, context.currentTime, 0.12);
   if (!on) setTimeout(() => !wantsSound && void context?.suspend(), 600);
+}
+
+/** Cambia el tono al rayar: 1 es la velocidad normal. No hace nada si no hay sonido. */
+export function setCrackleRate(rate: number) {
+  if (!source || !context || !wantsSound) return;
+  const speed = Math.min(4, Math.max(0.15, Math.abs(rate)));
+  source.playbackRate.setTargetAtTime(speed, context.currentTime, 0.03);
 }

@@ -1,5 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import { cubicOut } from 'svelte/easing';
+  import { fly } from 'svelte/transition';
   import { projectPath, type Locale } from '@/i18n/routes';
   import type { Dictionary } from '@/i18n/ui';
   import { currentQuality, onQualityChange } from '@/lib/device';
@@ -68,6 +70,7 @@
 <section aria-label={labels.label} data-turntable={disc ? 'on' : 'off'}>
   {#if disc}
     <div
+      transition:fly={{ y: 120, duration: canSpin ? 450 : 0, easing: cubicOut }}
       class="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-raised pb-[env(safe-area-inset-bottom)] sm:inset-x-auto sm:right-5 sm:bottom-5 sm:w-96 sm:rounded-xl sm:border sm:pb-0 sm:shadow-xl"
     >
       <div class="flex items-center gap-3 px-3 py-2">

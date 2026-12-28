@@ -9,7 +9,7 @@ const es = {
       'Portafolio de Miguel Aparicio, desarrollador de software en Chiriquí, Panamá: sistemas web, de escritorio y conectados a hardware.',
     lead: 'Desarrollo software web, de escritorio y conectado a hardware. Me importa que los datos sigan siendo correctos aunque todo ocurra a la vez.',
     cta: 'Ver proyectos',
-    visual: 'Disco de vinilo girando, dibujado con caracteres de texto',
+    visual: 'Disco de vinilo girando, dibujado con caracteres de texto. Arrástralo para rayarlo.',
   },
   projects: {
     heading: 'Proyectos',
@@ -17,6 +17,13 @@ const es = {
     filterLabel: 'Filtrar por lenguaje',
     all: 'Todos',
     count: { one: '{n} proyecto', other: '{n} proyectos' },
+    viewLabel: 'Forma de ver los proyectos',
+    views: { crate: 'Caja', carousel: 'Carrusel', grid: 'Cuadrícula' },
+    open: 'Abrir proyecto',
+    previous: 'Proyecto anterior',
+    next: 'Siguiente proyecto',
+    position: '{title}, {n} de {total}',
+    crateLabel: 'PROYECTOS · 33⅓ RPM',
   },
   about: {
     heading: 'Sobre mí',
@@ -27,6 +34,7 @@ const es = {
     ],
     milestone:
       'Presenté DevMatch en el Pitch Challenge de la Feria de Innovación y Emprendimiento Juvenil, Chiriquí 2026.',
+    visual: 'Walkman con audífonos dibujado con caracteres de texto. Tócalo para pausarlo.',
   },
   contact: {
     heading: 'Contacto',
@@ -41,7 +49,7 @@ const es = {
     demo: 'Abrir el sitio',
     repo: 'Ver el código',
     back: 'Todos los proyectos',
-    visual: 'Vinilo en 3D. Arrástralo para girarlo.',
+    visual: 'Mitad de un disco que gira junto a la portada. Arrástralo para rayarlo.',
   },
   player: {
     label: 'Tocadiscos',
@@ -84,7 +92,7 @@ const en: Dictionary = {
       'Portfolio of Miguel Aparicio, a software developer in Chiriquí, Panama: web, desktop and hardware-connected systems.',
     lead: 'I build web, desktop and hardware-connected software. I care that data stays correct even when everything happens at once.',
     cta: 'See projects',
-    visual: 'Spinning vinyl record drawn with text characters',
+    visual: 'Spinning vinyl record drawn with text characters. Drag to scratch it.',
   },
   projects: {
     heading: 'Projects',
@@ -92,6 +100,13 @@ const en: Dictionary = {
     filterLabel: 'Filter by language',
     all: 'All',
     count: { one: '{n} project', other: '{n} projects' },
+    viewLabel: 'How to browse the projects',
+    views: { crate: 'Crate', carousel: 'Carousel', grid: 'Grid' },
+    open: 'Open project',
+    previous: 'Previous project',
+    next: 'Next project',
+    position: '{title}, {n} of {total}',
+    crateLabel: 'PROJECTS · 33⅓ RPM',
   },
   about: {
     heading: 'About',
@@ -102,6 +117,7 @@ const en: Dictionary = {
     ],
     milestone:
       'I presented DevMatch at the Pitch Challenge of the Feria de Innovación y Emprendimiento Juvenil, Chiriquí 2026.',
+    visual: 'Walkman with headphones drawn with text characters. Tap it to pause.',
   },
   contact: {
     heading: 'Contact',
@@ -116,7 +132,7 @@ const en: Dictionary = {
     demo: 'Open the site',
     repo: 'View the code',
     back: 'All projects',
-    visual: '3D vinyl record. Drag to spin it.',
+    visual: 'Half of a record spinning next to the cover. Drag to scratch it.',
   },
   player: {
     label: 'Turntable',
