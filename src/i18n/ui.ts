@@ -103,7 +103,7 @@ const es = {
   },
   player: {
     label: 'Tocadiscos',
-    put: 'Poner este disco',
+    put: 'Escuchar este disco',
     playing: 'Sonando ahora',
     play: 'Girar el disco',
     pause: 'Detener el disco',
@@ -236,7 +236,7 @@ const en: Dictionary = {
   },
   player: {
     label: 'Turntable',
-    put: 'Play this record',
+    put: 'Listen to this record',
     playing: 'Now playing',
     play: 'Spin the record',
     pause: 'Stop the record',

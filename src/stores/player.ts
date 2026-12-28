@@ -43,10 +43,10 @@ export function putDisc(slug: string) {
   playing.set(true);
 }
 
-/** Pone el disco y lo hace sonar, salvo que el visitante haya silenciado antes. */
+/** Pone el disco y lo hace sonar. Solo se llama cuando el visitante pide escucharlo. */
 export function playDisc(slug: string) {
   putDisc(slug);
-  if (!browser || read('muted') !== '1') sound.set(true);
+  sound.set(true);
 }
 
 export function removeDisc() {
@@ -54,12 +54,7 @@ export function removeDisc() {
   playing.set(false);
 }
 
-/** Botón de sonido: la elección se recuerda en próximas visitas. */
-export function toggleSound() {
-  const on = !sound.get();
-  save('muted', on ? '0' : '1');
-  sound.set(on);
-}
+export const toggleSound = () => sound.set(!sound.get());
 
 export function changeVolume(value: number) {
   save('volume', String(value));

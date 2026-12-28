@@ -11,7 +11,8 @@ test('el disco sigue puesto y girando al navegar', async ({ page }) => {
   await expect(page).toHaveURL('/proyectos/kobra/');
   const player = page.getByRole('region', { name: 'Tocadiscos' });
   await expect(player.getByRole('link', { name: 'Kobra' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Sonando ahora' })).toBeVisible();
+  // El disco gira en silencio, así que el botón invita a escucharlo.
+  await expect(page.getByRole('button', { name: 'Escuchar este disco' })).toBeVisible();
 
   await page.evaluate(() => ((window as unknown as { alive: boolean }).alive = true));
   await page.getByRole('link', { name: 'Todos los proyectos' }).click();
@@ -33,7 +34,7 @@ test('el disco sigue puesto y girando al navegar', async ({ page }) => {
 
 test('el tocadiscos cambia de idioma con la página', async ({ page }) => {
   await ready(page, '/proyectos/devmatch/');
-  await page.getByRole('button', { name: 'Poner este disco' }).click();
+  await page.getByRole('button', { name: 'Escuchar este disco' }).click();
   await page.getByRole('link', { name: 'Read in English' }).click();
   await expect(page).toHaveURL('/en/projects/devmatch/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
@@ -133,7 +134,7 @@ for (const path of [
     test(`${path} es accesible en ${colorScheme}`, async ({ page }) => {
       await page.emulateMedia({ colorScheme });
       await ready(page, path);
-      const put = page.getByRole('button', { name: /Poner este disco|Play this record/ });
+      const put = page.getByRole('button', { name: /Escuchar este disco|Listen to this record/ });
       if (await put.count()) await put.click();
       const { violations } = await new AxeBuilder({ page }).analyze();
       expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' ')}`)).toEqual(
