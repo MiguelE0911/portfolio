@@ -1,15 +1,16 @@
 <script lang="ts">
   import type { Dictionary } from '@/i18n/ui';
-  import { activeDisc, playDisc, playing } from '@/stores/player';
+  import { activeDisc, playDisc, playing, sound } from '@/stores/player';
 
   let { slug, labels }: { slug: string; labels: Dictionary['player'] } = $props();
-  const current = $derived($activeDisc === slug && $playing);
+  // Un disco puede girar en silencio: solo "suena" si además hay sonido.
+  const audible = $derived($activeDisc === slug && $playing && $sound);
 </script>
 
 <button
   type="button"
   class="js-only button-primary"
-  onclick={() => (current ? playing.set(false) : playDisc(slug))}
+  onclick={() => (audible ? playing.set(false) : playDisc(slug))}
 >
-  {current ? labels.playing : labels.put}
+  {audible ? labels.playing : labels.put}
 </button>
