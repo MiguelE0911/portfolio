@@ -58,7 +58,7 @@ test('pausar el tocadiscos detiene también el medio disco', async ({ page }) =>
   await page.goto('/proyectos/kobra/');
   await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
   await expect(page.locator(half)).toHaveAttribute('data-state', 'running');
-  await page.getByRole('button', { name: 'Poner este disco' }).click();
+  await page.getByRole('button', { name: 'Escuchar este disco' }).click();
   await page.getByRole('button', { name: 'Detener el disco' }).click();
   await page.waitForTimeout(3500);
   const transform = () =>
@@ -133,7 +133,7 @@ test('el brazo baja al poner el disco, avanza al leer y vuelve al pausar', async
   const angle = () =>
     arm.evaluate((e: SVGElement) => Number(/rotate\(([-\d.]+)/.exec(e.style.transform)![1]));
   await expect(arm).toHaveAttribute('data-arm', 'rest');
-  await page.getByRole('button', { name: 'Poner este disco' }).click();
+  await page.getByRole('button', { name: 'Escuchar este disco' }).click();
   await expect(arm).toHaveAttribute('data-arm', 'down');
   const start = await angle();
   await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));

@@ -21,7 +21,7 @@ async function shot(name, path, width, options = {}) {
   }, view);
   await page.goto(`http://localhost:4331${path}`);
   await page.waitForFunction(() => !document.querySelector('astro-island[ssr]'));
-  if (disc) await page.getByRole('button', { name: /Poner este disco/ }).click();
+  if (disc) await page.getByRole('button', { name: /Escuchar este disco/ }).click();
   if (focus) {
     await page
       .locator(focus)

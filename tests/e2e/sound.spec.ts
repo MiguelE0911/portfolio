@@ -33,13 +33,13 @@ const spy = (page: Page) => page.evaluate(() => (window as unknown as { spy: Spy
 const tracks = async (page: Page) => (await spy(page)).tracks;
 const wait = { timeout: 25_000 };
 
-test('"Poner este disco" empieza la melodía y cambiar de disco la cambia', async ({ page }) => {
+test('"Escuchar este disco" empieza la melodía y cambiar de disco la cambia', async ({ page }) => {
   test.slow();
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   await ready(page, '/proyectos/coresync/');
-  await page.getByRole('button', { name: 'Poner este disco' }).click();
+  await page.getByRole('button', { name: 'Escuchar este disco' }).click();
   await expect(page.getByRole('button', { name: 'Silenciar' })).toBeVisible();
   await expect.poll(() => tracks(page), wait).toEqual([45.7]);
   // Pausar y seguir no la genera de nuevo.
@@ -59,21 +59,47 @@ test('abrir un proyecto desde la caja no enciende el sonido', async ({ page }) =
   expect(await spy(page)).toEqual({ contexts: 0, tracks: [] });
 });
 
-test('silenciar se recuerda y se respeta en la siguiente visita', async ({ page }) => {
+test('un proyecto abierto desde la caja se puede escuchar con el botón', async ({ page }) => {
+  test.slow();
+  await ready(page, '/');
+  await openProject(page, 'CoreSync');
+  await expect(page).toHaveURL('/proyectos/coresync/');
+  await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Escuchar este disco' }).click();
+  await expect(page.getByRole('button', { name: 'Sonando ahora' })).toBeVisible();
+  await expect.poll(() => tracks(page), wait).toEqual([45.7]);
+});
+
+test('el botón dice que suena solo cuando suena', async ({ page }) => {
   await ready(page, '/proyectos/kobra/');
-  await page.getByRole('button', { name: 'Poner este disco' }).click();
+  const listen = page.getByRole('button', { name: 'Escuchar este disco' });
+  const audible = page.getByRole('button', { name: 'Sonando ahora' });
+  await listen.click();
+  await expect(audible).toBeVisible();
   await page.getByRole('button', { name: 'Silenciar' }).click();
+  await expect(listen).toBeVisible();
+  // El disco sigue girando; pedir escucharlo devuelve el sonido.
+  await expect(page.getByRole('button', { name: 'Detener el disco' })).toBeVisible();
+  await listen.click();
+  await expect(audible).toBeVisible();
+  await audible.click();
+  await expect(listen).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Girar el disco' })).toBeVisible();
+});
+
+test('al volver al sitio no suena nada hasta pedirlo', async ({ page }) => {
+  await ready(page, '/proyectos/kobra/');
+  await page.getByRole('button', { name: 'Escuchar este disco' }).click();
   await page.reload();
   await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
-  await page.getByRole('button', { name: 'Poner este disco' }).click();
-  await expect(page.getByRole('button', { name: 'Activar sonido' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Escuchar este disco' })).toBeVisible();
   expect((await spy(page)).contexts).toBe(0);
 });
 
 test('el volumen se ajusta con el teclado y se recuerda', async ({ page, isMobile }) => {
   test.skip(isMobile, 'En el teléfono el volumen lo lleva el sistema');
   await ready(page, '/proyectos/kobra/');
-  await page.getByRole('button', { name: 'Poner este disco' }).click();
+  await page.getByRole('button', { name: 'Escuchar este disco' }).click();
   const slider = page.getByRole('slider', { name: 'Volumen' });
   await slider.focus();
   await slider.press('ArrowLeft');
@@ -81,7 +107,7 @@ test('el volumen se ajusta con el teclado y se recuerda', async ({ page, isMobil
   await expect(slider).toHaveValue('0.5');
   await page.reload();
   await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
-  await page.getByRole('button', { name: 'Poner este disco' }).click();
+  await page.getByRole('button', { name: 'Escuchar este disco' }).click();
   await expect(slider).toHaveValue('0.5');
 });
 
@@ -98,7 +124,7 @@ test('el ecualizador sigue el sonido real', async ({ page }) => {
     };
   });
   await ready(page, '/proyectos/devmatch/');
-  await page.getByRole('button', { name: 'Poner este disco' }).click();
+  await page.getByRole('button', { name: 'Escuchar este disco' }).click();
   await page.locator('[data-visual="ascii-equalizer"]').scrollIntoViewIfNeeded();
   await expect
     .poll(() => page.evaluate(() => (window as unknown as { peak?: number }).peak ?? 0), wait)
