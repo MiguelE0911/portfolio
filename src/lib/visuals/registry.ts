@@ -10,6 +10,7 @@ interface VisualDefinition {
 export const visuals = {
   'ascii-record': { load: () => import('@/visuals/ascii-record') },
   'ascii-cover': { load: () => import('@/visuals/ascii-cover') },
+  'ascii-develop': { load: () => import('@/visuals/ascii-develop') },
   'ascii-equalizer': { load: () => import('@/visuals/ascii-equalizer') },
   'ascii-cassette': { load: () => import('@/visuals/ascii-cassette') },
   'ascii-star': { load: () => import('@/visuals/ascii-star') },

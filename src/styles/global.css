@@ -21,6 +21,11 @@
     scroll-padding-top: 1.5rem;
     -webkit-text-size-adjust: 100%;
   }
+  /* Con el visor abierto, la página de detrás no se desplaza ni cambia de ancho. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
   body {
     background: var(--surface);
     color: var(--text);

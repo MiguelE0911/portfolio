@@ -1,0 +1,296 @@
+---
+/** Libreto del disco: capturas del proyecto en una tira y un visor a pantalla completa. */
+import { getImage } from 'astro:assets';
+import type { Dictionary } from '@/i18n/ui';
+import type { Screenshot } from '@/lib/screenshots';
+import Stage from './Stage.astro';
+
+interface Props {
+  shots: Screenshot[];
+  labels: Dictionary['screenshots'];
+}
+const { shots, labels: t } = Astro.props;
+
+/** Alto de la tira en píxeles CSS; se generan también versiones a doble densidad. */
+const STRIP = 256;
+const pages = await Promise.all(
+  shots.map(async ({ src, alt, caption }) => {
+    const ratio = src.width / src.height;
+    const resize = (width: number) =>
+      getImage({ src, width: Math.min(src.width, Math.round(width)), format: 'webp' });
+    const [thumb, dense, full] = await Promise.all([
+      resize(STRIP * ratio),
+      resize(STRIP * ratio * 2),
+      resize(2400),
+    ]);
+    return { src, alt, caption, ratio, thumb, dense, full };
+  }),
+);
+const several = pages.length > 1;
+---
+
+<shot-gallery class="block">
+  <div class="flex items-center justify-between gap-4">
+    <h2 class="text-2xl font-bold">{t.heading}</h2>
+    {several && (
+      <div class="js-only flex">
+        <button type="button" class="tap" data-action="scroll-previous" aria-label={t.back}>
+          <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+            <path d="M15 5l-7 7 7 7" />
+          </svg>
+        </button>
+        <button type="button" class="tap" data-action="scroll-next" aria-label={t.forward}>
+          <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+            <path d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    )}
+  </div>
+
+  <ul class="strip" data-strip role="list">
+    {pages.map(({ src, alt, caption, ratio, thumb, dense, full }, i) => (
+      <li class="page" style={`--ratio:${ratio.toFixed(4)}`}>
+        <a
+          href={full.src}
+          data-shot
+          data-caption={caption}
+          data-width={src.width}
+          data-height={src.height}
+          aria-label={`${t.enlarge}: ${caption}`}
+        >
+          <Stage visual="ascii-develop" overlay class="shot">
+            <img
+              src={thumb.src}
+              srcset={`${thumb.src} 1x, ${dense.src} 2x`}
+              width={src.width}
+              height={src.height}
+              alt={alt}
+              loading="lazy"
+              decoding="async"
+            />
+          </Stage>
+          <span class="expand" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="icon">
+              <path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" />
+            </svg>
+          </span>
+        </a>
+        <p class="caption">
+          <span class="text-muted tabular-nums">{i + 1}</span>
+          {caption}
+        </p>
+      </li>
+    ))}
+  </ul>
+
+  <dialog class="viewer" aria-label={t.viewer}>
+    <div data-backdrop aria-hidden="true"></div>
+    <div data-frame>
+      <img data-full alt="" />
+    </div>
+    <div class="bar">
+      <p class="min-w-0 flex-1" aria-live="polite">
+        <span data-legend class="block truncate font-semibold"></span>
+        <span data-position class="text-sm text-muted tabular-nums"></span>
+      </p>
+      {several && (
+        <button type="button" class="tap" data-action="previous" aria-label={t.previous}>
+          <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+            <path d="M15 5l-7 7 7 7" />
+          </svg>
+        </button>
+      )}
+      {several && (
+        <button type="button" class="tap" data-action="next" aria-label={t.next}>
+          <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+            <path d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      )}
+      <button type="button" class="tap" data-action="zoom" aria-label={t.zoom} aria-pressed="false">
+        <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.5" />
+          <path d="M15.500 15.500L21 21M7.500 10.500h6" />
+          <path class="plus" d="M10.500 7.500v6" />
+        </svg>
+      </button>
+      <button type="button" class="tap" data-action="close" aria-label={t.close}>
+        <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+  </dialog>
+</shot-gallery>
+
+<script>
+  import '@/lib/gallery';
+</script>
+
+<style>
+  .icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Cada página conserva su proporción: caben capturas de escritorio y de móvil. */
+  .strip {
+    --height: clamp(11rem, 44vw, 16rem);
+    display: flex;
+    gap: 1rem;
+    margin: 0.75rem -0.75rem 0;
+    padding: 0.5rem 0.75rem 0.75rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 0.75rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+  .page {
+    /* En pantallas estrechas, una captura muy ancha no debe pasar del borde. */
+    --width: min(calc(var(--height) * var(--ratio)), 80vw);
+    flex: none;
+    width: var(--width);
+    scroll-snap-align: start;
+  }
+  .page a {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 0.375rem;
+    background: var(--sleeve);
+    transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .page :global(.shot) {
+    aspect-ratio: var(--ratio);
+    width: 100%;
+  }
+  .page img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .page a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid color-mix(in oklab, var(--sleeve-ink) 40%, transparent);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  .expand {
+    position: absolute;
+    right: 0.5rem;
+    bottom: 0.5rem;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--on-accent);
+    pointer-events: none;
+    & .icon {
+      width: 1.125rem;
+      height: 1.125rem;
+    }
+  }
+  @media (hover: hover) {
+    .page a:hover {
+      transform: translateY(-0.375rem);
+    }
+  }
+  .caption {
+    display: flex;
+    gap: 0.625rem;
+    margin-top: 0.625rem;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+
+  .viewer {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    color: var(--text);
+    background: color-mix(in oklab, var(--surface) 62%, transparent);
+    backdrop-filter: blur(18px);
+    &[open] {
+      display: flex;
+      flex-direction: column;
+    }
+    &::backdrop {
+      background: none;
+    }
+  }
+  [data-backdrop] {
+    position: absolute;
+    inset: 0;
+    opacity: 0.34;
+    filter: blur(0.6px);
+    pointer-events: none;
+  }
+  [data-frame] {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    place-items: center;
+    padding: clamp(0.75rem, 3vw, 2.5rem);
+    padding-bottom: 0.75rem;
+    overscroll-behavior: contain;
+    touch-action: pinch-zoom;
+  }
+  [data-full] {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    min-height: 0;
+    object-fit: contain;
+    border-radius: 0.375rem;
+    box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 0.45);
+    cursor: zoom-in;
+  }
+  [data-zoomed] {
+    & [data-frame] {
+      display: block;
+      overflow: auto;
+      touch-action: auto;
+    }
+    & [data-full] {
+      display: block;
+      width: var(--zoom);
+      margin-inline: auto;
+      max-width: none;
+      max-height: none;
+      cursor: zoom-out;
+    }
+    & .plus {
+      display: none;
+    }
+  }
+  .bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.5rem clamp(0.75rem, 3vw, 2.5rem);
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+    background: var(--raised);
+    border-top: 1px solid var(--line);
+  }
+</style>

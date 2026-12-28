@@ -1,4 +1,5 @@
 import { createAsciiCanvas } from '@/lib/ascii/canvas';
+import { sampleBrightness } from '@/lib/ascii/image';
 import { onTick } from '@/lib/ticker';
 import { readToken } from '@/lib/visuals/theme';
 import type { VisualModule } from '@/lib/visuals/types';
@@ -22,22 +23,7 @@ async function readBrightness(svg: SVGElement): Promise<Float32Array> {
   image.src = `data:image/svg+xml,${encodeURIComponent(new XMLSerializer().serializeToString(copy))}`;
   await image.decode();
 
-  const canvas = document.createElement('canvas');
-  canvas.width = width;
-  canvas.height = height;
-  const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
-  ctx.fillStyle = 'black';
-  ctx.fillRect(0, 0, width, height);
-  ctx.drawImage(image, 0, 0, width, height);
-  const { data } = ctx.getImageData(0, 0, width, height);
-
-  const brightness = new Float32Array(COLUMNS * ROWS);
-  for (let i = 0; i < width * height; i++) {
-    const column = Math.floor((i % width) / SAMPLES);
-    const row = Math.floor(i / width / SAMPLES);
-    brightness[row * COLUMNS + column]! += data[i * 4]! / 255 / SAMPLES ** 2;
-  }
-  return brightness.map((value) => Math.min(1, value * GAIN));
+  return sampleBrightness(image, COLUMNS, ROWS, SAMPLES).map((value) => Math.min(1, value * GAIN));
 }
 
 /** La portada vectorial se vuelve ASCII al señalarla o, con `data-reveal="auto"`, sola. */
