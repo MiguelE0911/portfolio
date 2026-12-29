@@ -1,5 +1,6 @@
 /** Portadas originales. Cada una alude a un álbum y a lo que hace su proyecto. */
 import { coil } from './coil';
+import { currents } from './currents';
 import { handshake } from './handshake';
 import { owl } from './owl';
 import { prism } from './prism';
@@ -10,6 +11,7 @@ export { COVER_SIZE } from './shared';
 
 const drawings = {
   handshake,
+  currents,
   pulse,
   prism,
   coil,

@@ -6,7 +6,17 @@ interface LocalizedEntry {
 }
 
 /** Datos que no se traducen y deben coincidir entre idiomas. */
-const SHARED = ['order', 'year', 'cover', 'tribute', 'languages', 'stack', 'repo', 'demo'] as const;
+const SHARED = [
+  'order',
+  'year',
+  'cover',
+  'tribute',
+  'languages',
+  'stack',
+  'repo',
+  'demo',
+  'download',
+] as const;
 
 /** Rutas de las capturas: sus textos se traducen, pero las imágenes son las mismas. */
 function imagesOf({ data }: LocalizedEntry): string {

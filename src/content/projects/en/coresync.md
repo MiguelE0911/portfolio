@@ -1,7 +1,7 @@
 ---
 title: CoreSync
 summary: 'Desktop app to manage and monitor a Windows machine over the network, with evidence of every operation.'
-order: 2
+order: 3
 year: 2026
 cover: pulse
 tribute: { album: 'Unknown Pleasures', artist: 'Joy Division' }

@@ -48,14 +48,14 @@ test('el tocadiscos cambia de idioma con la página', async ({ page }) => {
 test('el filtro muestra solo los proyectos del lenguaje', async ({ page }) => {
   await ready(page, '/');
   const cards = page.locator('[data-project]:visible');
-  await expect(cards).toHaveCount(6);
+  await expect(cards).toHaveCount(7);
   await page.getByRole('button', { name: 'Python' }).click();
   await expect(cards).toHaveCount(3);
   await expect(page.getByText('3 proyectos', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Java', exact: true }).click();
   await expect(page.getByText('1 proyecto', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Todos', exact: true }).click();
-  await expect(cards).toHaveCount(6);
+  await expect(cards).toHaveCount(7);
 });
 
 test('el color y el tema se conservan al navegar y al recargar', async ({ page }) => {
@@ -102,11 +102,19 @@ test('los enlaces externos abren otra pestaña y conservan el portafolio', async
   await expect(page).toHaveURL('/proyectos/kobra/');
 });
 
+test('un proyecto con instalador ofrece su descarga', async ({ page }) => {
+  await page.goto('/proyectos/vuelto/');
+  await expect(page.getByRole('link', { name: 'Descargar para Android' })).toHaveAttribute(
+    'href',
+    /\/releases\/latest\/download\/vuelto\.apk$/,
+  );
+});
+
 test('sin JavaScript se lee todo y no aparecen controles inertes', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
   const page = await context.newPage();
   await page.goto('/');
-  await expect(page.locator('[data-project]')).toHaveCount(6);
+  await expect(page.locator('[data-project]')).toHaveCount(7);
   await expect(page.locator('[data-stage-fallback] pre').first()).toBeVisible();
   await expect(page.getByRole('button')).toHaveCount(0);
   await page.getByRole('link', { name: 'Kobra' }).click();

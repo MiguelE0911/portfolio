@@ -1,7 +1,7 @@
 ---
 title: SIGBC
 summary: 'Sistema de escritorio para la gestión y boletería de un cine, con entradas en PDF y código QR.'
-order: 6
+order: 7
 year: 2026
 cover: stands
 tribute: { album: 'The College Dropout', artist: 'Kanye West' }

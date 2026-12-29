@@ -27,6 +27,8 @@ const projects = defineCollection({
         .default([]),
       repo: z.url().optional(),
       demo: z.url().optional(),
+      /** Descarga directa del instalador de Android. */
+      download: z.url().optional(),
     }),
 });
 

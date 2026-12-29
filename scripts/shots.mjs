@@ -72,6 +72,9 @@ try {
     }),
     shot('project-360', '/proyectos/duinovisor/', 360, { colorScheme: 'light', wait: 2500 }),
     shot('project-1440', '/proyectos/kobra/', 1440, { disc: true, wait: 2500 }),
+    shot('project-vuelto-1440', '/proyectos/vuelto/', 1440, { wait: 300 }),
+    shot('project-vuelto-ascii-1440', '/proyectos/vuelto/', 1440, { wait: 2500 }),
+    shot('project-vuelto-360', '/proyectos/vuelto/', 360, { colorScheme: 'light', wait: 300 }),
     shot('equalizer-1440', '/proyectos/kobra/', 1440, { disc: true, focus: 'footer', wait: 1500 }),
     shot('project-top-360', '/proyectos/forty-five-jewelry/', 360, {
       focus: '[data-record]',

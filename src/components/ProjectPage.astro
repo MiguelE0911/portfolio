@@ -18,8 +18,20 @@ interface Props {
 const { locale, project } = Astro.props;
 const t = ui[locale];
 const slug = slugOf(project);
-const { title, summary, cover, year, role, stack, languages, tracks, repo, demo, tribute } =
-  project.data;
+const {
+  title,
+  summary,
+  cover,
+  year,
+  role,
+  stack,
+  languages,
+  tracks,
+  repo,
+  demo,
+  download,
+  tribute,
+} = project.data;
 const shots = screenshotsOf(project, locale);
 const { Content } = await render(project);
 ---
@@ -58,6 +70,11 @@ const { Content } = await render(project);
             {demo && (
               <ExternalLink {locale} class="button-outline" href={demo}>
                 {t.project.demo}
+              </ExternalLink>
+            )}
+            {download && (
+              <ExternalLink {locale} class="button-outline" href={download}>
+                {t.project.download}
               </ExternalLink>
             )}
             {repo && (

@@ -6,7 +6,7 @@ import { voices } from './voices';
 const SAMPLE_RATE = 24000;
 /** Tiempo extra para las resonancias del final, que se suman al comienzo. */
 const TAIL = 5;
-/** Volumen medio y pico máximo: las seis pistas suenan igual de fuerte. */
+/** Volumen medio y pico máximo: todas las pistas suenan igual de fuerte. */
 const TARGET_RMS = 0.075;
 const MAX_PEAK = 0.7;
 /** Desde aquí los picos se redondean en vez de bajar el volumen de toda la pista. */
