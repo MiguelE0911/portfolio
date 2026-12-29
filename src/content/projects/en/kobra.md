@@ -1,7 +1,7 @@
 ---
 title: Kobra
 summary: 'Desktop accounts-receivable system: customers, credit invoices, payments and balance aging.'
-order: 4
+order: 5
 year: 2026
 cover: coil
 tribute: { album: Metallica, artist: Metallica }

@@ -1,7 +1,7 @@
 ---
 title: SIGBC
 summary: 'Desktop system for cinema management and ticketing, with PDF tickets and QR codes.'
-order: 6
+order: 7
 year: 2026
 cover: stands
 tribute: { album: 'The College Dropout', artist: 'Kanye West' }
