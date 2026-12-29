@@ -23,10 +23,10 @@ for (const view of ['Caja', 'Carrusel']) {
     await chooseView(page, view);
     await expect(front(page)).toHaveText('DevMatch');
     await page.getByRole('button', { name: 'Siguiente proyecto' }).click();
-    await expect(front(page)).toHaveText('CoreSync');
-    await expect(page.getByText('CoreSync, 2 de 6')).toBeAttached();
+    await expect(front(page)).toHaveText('Vuelto');
+    await expect(page.getByText('Vuelto, 2 de 7')).toBeAttached();
     await page.keyboard.press('ArrowRight');
-    await expect(front(page)).toHaveText('DuinoVisor');
+    await expect(front(page)).toHaveText('CoreSync');
     await page.keyboard.press('ArrowLeft');
     await page.keyboard.press('ArrowLeft');
     // Desde el primero, el anterior es el último.
@@ -39,17 +39,17 @@ for (const view of ['Caja', 'Carrusel']) {
     await sleeve(page, 'devmatch').evaluate((e) =>
       e.scrollIntoView({ block: 'center', behavior: 'instant' }),
     );
-    const behind = (await sleeve(page, 'coresync').boundingBox())!;
+    const behind = (await sleeve(page, 'vuelto').boundingBox())!;
     if (view === 'Caja') await page.mouse.click(behind.x + behind.width / 2, behind.y + 4);
     else {
       const edge = Math.min(behind.x + behind.width, page.viewportSize()!.width);
       await page.mouse.click(edge - 12, behind.y + behind.height / 2);
     }
-    await expect(front(page)).toHaveText('CoreSync');
+    await expect(front(page)).toHaveText('Vuelto');
     await expect(page).toHaveURL(/\/(#.*)?$/);
     await settled(page);
-    await sleeve(page, 'coresync').click({ position: { x: 60, y: 60 } });
-    await expect(page).toHaveURL('/proyectos/coresync/');
+    await sleeve(page, 'vuelto').click({ position: { x: 60, y: 60 } });
+    await expect(page).toHaveURL('/proyectos/vuelto/');
   });
 
   test(`${view}: arrastrar pasa el disco sin abrirlo`, async ({ page }) => {
@@ -65,7 +65,7 @@ for (const view of ['Caja', 'Carrusel']) {
     await page.mouse.move(x - box.width * 0.55, y, { steps: 8 });
     await page.waitForTimeout(120);
     await page.mouse.up();
-    await expect(front(page)).toHaveText('CoreSync');
+    await expect(front(page)).toHaveText('Vuelto');
     await expect(page).toHaveURL('/');
   });
 }
@@ -74,9 +74,9 @@ test('en la caja, el tabulador trae cada disco al frente', async ({ page }) => {
   await ready(page, '/');
   await page.locator('[data-project="devmatch"] [data-title-link]').focus();
   await page.keyboard.press('Tab');
-  await expect(front(page)).toHaveText('CoreSync');
+  await expect(front(page)).toHaveText('Vuelto');
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL('/proyectos/coresync/');
+  await expect(page).toHaveURL('/proyectos/vuelto/');
 });
 
 test('la vista se conserva al navegar y recargar, y se vuelve al mismo disco', async ({ page }) => {
@@ -99,7 +99,7 @@ test('el filtro reordena la caja', async ({ page }) => {
   await expect(front(page)).toHaveText('SIGBC');
   await expect(page.locator('[data-counter]')).toHaveText('1 / 1');
   await page.getByRole('button', { name: 'Todos', exact: true }).click();
-  await expect(page.locator('[data-counter]')).toHaveText(/\/ 6$/);
+  await expect(page.locator('[data-counter]')).toHaveText(/\/ 7$/);
 });
 
 test('ninguna vista provoca scroll horizontal', async ({ page }) => {
@@ -123,7 +123,7 @@ test.describe('sin JavaScript', () => {
   test.use({ javaScriptEnabled: false });
   test('queda la cuadrícula con todos los proyectos', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('.info')).toHaveCount(6);
+    await expect(page.locator('.info')).toHaveCount(7);
     for (const info of await page.locator('.info').all()) await expect(info).toBeVisible();
     await expect(page.locator('.controls')).toBeHidden();
     await page.getByRole('link', { name: 'Kobra' }).click();

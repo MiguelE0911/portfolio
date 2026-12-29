@@ -1,7 +1,7 @@
 ---
 title: Kobra
 summary: 'Sistema de cuentas por cobrar para escritorio: clientes, facturas a crédito, pagos y antigüedad de saldos.'
-order: 4
+order: 5
 year: 2026
 cover: coil
 tribute: { album: Metallica, artist: Metallica }

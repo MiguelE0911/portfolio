@@ -1,7 +1,7 @@
 ---
 title: DuinoVisor
 summary: 'Control de una placa Arduino desde el escritorio o el celular, pensado para quien nunca ha usado una.'
-order: 3
+order: 4
 year: 2026
 cover: prism
 tribute: { album: 'The Dark Side of the Moon', artist: 'Pink Floyd' }

@@ -1,7 +1,7 @@
 ---
 title: CoreSync
 summary: 'Aplicación de escritorio para administrar y monitorear un equipo Windows por red, con evidencia de cada operación.'
-order: 2
+order: 3
 year: 2026
 cover: pulse
 tribute: { album: 'Unknown Pleasures', artist: 'Joy Division' }
