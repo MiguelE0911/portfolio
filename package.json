@@ -28,7 +28,7 @@
     "@astrojs/svelte": "^9.1.7",
     "@tailwindcss/vite": "^4.3.5",
     "@threlte/core": "^8.7.0",
-    "astro": "^7.5.3",
+    "astro": "^7.5.4",
     "nanostores": "^1.5.5",
     "svelte": "^5.63.0",
     "tailwindcss": "^4.3.5",
@@ -50,7 +50,7 @@
     "prettier-plugin-svelte": "^4.2.0",
     "svelte-check": "^4.8.2",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.77.0",
+    "typescript-eslint": "^8.79.0",
     "vitest": "^5.1.2"
   },
   "overrides": {
